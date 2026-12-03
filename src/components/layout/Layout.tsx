@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { WebsiteChatWidget } from "@/components/chat/WebsiteChatWidget";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { SiteOverlaysProvider } from "./site-overlays";
@@ -55,6 +56,7 @@ export function Layout({ children }: LayoutProps) {
         <Header />
         <main className="flex-1 pt-24">{children}</main>
         <Footer />
+        <WebsiteChatWidget siteId="mazinmind" siteName="MazinMind Digital" />
       </div>
     </SiteOverlaysProvider>
   );

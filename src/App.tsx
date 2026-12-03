@@ -25,6 +25,7 @@ import AiReceptionist from "./pages/AiReceptionist";
 import AiReceptionistBoston from "./pages/AiReceptionistBoston";
 import HomeServicesAutomation from "./pages/HomeServicesAutomation";
 import RevenueLeakReport from "./pages/RevenueLeakReport";
+import Chat from "./pages/Chat";
 import { initializeAnalytics } from "./lib/analytics";
 
 const queryClient = new QueryClient();
@@ -56,6 +57,7 @@ const App = () => {
             <Route path="/ai-receptionist-boston" element={<AiReceptionistBoston />} />
             <Route path="/home-services-automation" element={<HomeServicesAutomation />} />
             <Route path="/revenue-leak-report" element={<RevenueLeakReport />} />
+            <Route path="/chat" element={<Chat />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />
