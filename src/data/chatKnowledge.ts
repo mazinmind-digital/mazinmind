@@ -31,7 +31,7 @@ const commonInstallKnowledge: KnowledgeEntry[] = [
   {
     id: "install-chat",
     keywords: ["install", "add chat", "embed", "website", "script", "other site"],
-    answer: `To install the MazinMind chat on another website, add this one line before the closing </body> tag:\n\n${installSnippet}\n\nThe script loads the hosted MazinMind chat, so the other site does not need React or a backend. Change data-site to the customer's tenant identifier. Do not add telephony credentials or API keys to the page.`,
+    answer: `To install the MazinMind chat on another website, add this one line before the closing </body> tag:\n\n${installSnippet}\n\nThe script loads the hosted MazinMind chat, so the other site does not need React or a backend. Change data-site to the customer's tenant identifier. If the site uses a strict Content Security Policy, allow https://mazinmind.digital in script-src and frame-src. Do not add telephony credentials or API keys to the page.`,
     nextPrompts: ["How do I customize the site?", "What should I test after installing?"],
   },
   {
