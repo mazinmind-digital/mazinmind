@@ -62,14 +62,12 @@ export default function AiReceptionist() {
               >
                 Talk to MazinMind
               </Link>
-              <a
-                href="https://mazinmind-digital.github.io/Mazinmind-ai-receptionist-demo/"
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/ai-receptionist-demo"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-border px-8 text-base font-bold text-foreground"
               >
                 Explore the Demo
-              </a>
+              </Link>
             </div>
           </div>
 

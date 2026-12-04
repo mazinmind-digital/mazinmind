@@ -5,10 +5,12 @@ const base = "https://mazinmind.digital";
 const routes = [
   "/",
   "/ai-receptionist",
+  "/ai-receptionist-demo",
   "/ai-receptionist-boston",
   "/home-services-automation",
   "/ai-automation-contractors",
   "/lead-follow-up-automation",
+  "/revenue-loss-assessment",
   "/services",
   "/services/ai-automation",
   "/services/ai-marketing",

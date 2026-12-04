@@ -1,4 +1,4 @@
-import ScheduleButton from "@/components/ui/ScheduleButton";
+import { Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 
 const reviewAreas = [
@@ -76,15 +76,15 @@ export function RevenueLeakAuditSection() {
 
             {/* CTA */}
             <div className="text-center">
-              <ScheduleButton
-                analyticsEvent="request_audit"
+              <Link
+                to="/revenue-loss-assessment"
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-12 text-base font-bold tracking-wide text-primary-foreground glow-primary hover:opacity-90"
                 aria-label="Request Your Revenue Leak Audit"
               >
-                Request Your Revenue Leak Audit
-              </ScheduleButton>
+                Start Your Revenue Loss Assessment
+              </Link>
               <p className="mt-4 text-sm text-muted-foreground">
-                Qualification-focused. No pricing. Just insights.
+                Browser-based estimate. No payment or submission required.
               </p>
             </div>
           </div>

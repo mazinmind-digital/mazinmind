@@ -78,8 +78,8 @@ const mazinMindKnowledge: KnowledgeEntry[] = [
   {
     id: "revenue-audit",
     keywords: ["revenue leak", "audit", "missed opportunities", "assessment", "report"],
-    answer: "The Revenue Leak Audit is being built to review missed calls, response time, follow-up, disconnected tools, repetitive work, and scheduling friction. The intended report uses transparent assumptions and deterministic calculations. Checkout, secure storage, report generation, and delivery are not live yet.",
-    links: [{ label: "See the audit preview", href: "/revenue-leak-report" }],
+    answer: "The self-service Revenue Loss Assessment reviews missed inquiries, response time, follow-up, and repetitive work using transparent assumptions and deterministic calculations in your browser. It provides an opportunity scenario and prioritized next moves. Payments, secure storage, and automated report delivery are not part of the current version.",
+    links: [{ label: "Start the assessment", href: "/revenue-loss-assessment" }],
     nextPrompts: ["What information will the audit need?", "Can I request a free audit?"],
   },
   {
