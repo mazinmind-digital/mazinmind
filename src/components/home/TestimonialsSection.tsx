@@ -6,19 +6,19 @@ const outcomes = [
     title: "Lead handling gets faster",
     problem: "Missed or slow responses",
     solution: "AI intake and routing",
-    result: "New inquiries get acknowledged and triaged quickly without manual delay.",
+    result: "A configured intake workflow can acknowledge and triage new inquiries using rules the business approves.",
   },
   {
     title: "Follow-up becomes consistent",
     problem: "Leads go cold between touchpoints",
     solution: "Automated nurturing and reminders",
-    result: "Prospects receive timely next steps without extra admin work.",
+    result: "A configured follow-up sequence can deliver timely next steps while respecting consent and opt-out rules.",
   },
   {
     title: "Operations get less manual",
     problem: "Repetitive admin tasks",
     solution: "Workflow automation and scheduling",
-    result: "The team spends more time on customer service and revenue-generating work.",
+    result: "Well-scoped automation can reduce repetitive admin so the team has more time for customer service and revenue-generating work.",
   },
 ];
 
