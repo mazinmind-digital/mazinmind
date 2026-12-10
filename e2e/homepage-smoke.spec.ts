@@ -61,7 +61,7 @@ test("homepage renders SEO metadata and current form provider without meeting sc
 });
 
 test("Zoho success page records a lead conversion only with analytics consent", async ({ page }) => {
-  await page.route(/https:\/\/www\\.googletagmanager\\.com\/gtag\/js\\?id=G-[A-Z0-9]+/, async (route) => {
+  await page.route(/https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, async (route) => {
     await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
   });
 
