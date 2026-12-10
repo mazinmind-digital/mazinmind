@@ -127,7 +127,8 @@ export default function AiReceptionistBoston() {
           </div>
           <div className="mt-8 flex justify-center">
             <ScheduleButton
-              analyticsEvent="generate_lead"
+              analyticsEvent="landing_page_cta_click"
+              url="/contact?interest=ai-receptionist-boston"
               className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
             >
               Discuss My Project <ArrowRight className="h-4 w-4" />
