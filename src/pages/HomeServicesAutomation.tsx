@@ -95,14 +95,14 @@ export default function HomeServicesAutomation() {
             <PhoneCall className="mb-4 h-8 w-8 text-primary" />
             <h2 className="text-xl font-display font-bold">Capture more jobs</h2>
             <p className="mt-3 text-muted-foreground">
-              New inquiries are answered immediately, even when your crew is in the field or the office is closed.
+              A configured intake workflow can acknowledge new inquiries when your crew is in the field or the office is closed, then route the next step to the right person.
             </p>
           </article>
           <article className="rounded-2xl border border-border bg-card p-6">
             <MessageSquareText className="mb-4 h-8 w-8 text-primary" />
             <h2 className="text-xl font-display font-bold">Qualify faster</h2>
             <p className="mt-3 text-muted-foreground">
-              Gather the key details before your team gets involved so follow-up starts with the right context.
+              An approved intake flow can gather key details before your team follows up, so the next conversation starts with useful context.
             </p>
           </article>
           <article className="rounded-2xl border border-border bg-card p-6">
