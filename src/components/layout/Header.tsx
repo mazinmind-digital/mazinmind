@@ -21,6 +21,7 @@ const navigation = [
   { name: "HOME SERVICES", href: "/home-services-automation" },
   { name: "SERVICES", href: "/services" },
   { name: "BLOG", href: "/blog" },
+  { name: "SHOP", href: "/shop/", external: true },
   { name: "CONTACT", href: "/contact" },
   { name: "FAQ", href: "/faq" },
 ];
@@ -102,16 +103,22 @@ export function Header() {
                 <DropdownMenuSeparator />
                 {navigation.map((item) => (
                   <DropdownMenuItem key={item.name} asChild>
-                    <Link
-                      to={item.href}
-                      className={`font-medium ${
-                        location.pathname === item.href
-                          ? "text-primary"
-                          : "text-foreground"
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
+                    {item.external ? (
+                      <a href={item.href} className="font-medium text-foreground">
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        to={item.href}
+                        className={`font-medium ${
+                          location.pathname === item.href
+                            ? "text-primary"
+                            : "text-foreground"
+                        }`}
+                      >
+                        {item.name}
+                      </Link>
+                    )}
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
