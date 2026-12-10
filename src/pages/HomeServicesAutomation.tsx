@@ -53,13 +53,15 @@ export default function HomeServicesAutomation() {
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <ScheduleButton
-                analyticsEvent="generate_lead"
+                analyticsEvent="landing_page_cta_click"
+                url="/ai-receptionist-demo"
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
               >
-                See How It Works
+                Explore the Demo
               </ScheduleButton>
               <ScheduleButton
-                analyticsEvent="request_audit"
+                analyticsEvent="landing_page_cta_click"
+                url="/revenue-loss-assessment"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-primary/40 px-8 text-base font-bold text-primary"
               >
                 Request a Revenue Leak Audit
