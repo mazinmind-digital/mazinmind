@@ -93,3 +93,15 @@ Do not optimize on page views or email opens alone. Do not send promotional emai
 
 ## Change log
 - 2026-12-09: Fixed homepage hero CTA destination and added consent-aware hero click tracking; clarified ICP language.
+
+
+## Conversion hardening — 2026-12-09 follow-on
+
+A second pass corrected the service-page lead paths and improved CRM context:
+- Boston AI receptionist page's project CTA now carries `interest=ai-receptionist-boston` into the contact form.
+- Home-services page CTAs now route to the receptionist demo, the Revenue Loss Assessment, or a service-specific contact path instead of falling through to the generic consultation route.
+- Assessment results' human-review CTA now emits the consent-aware `request_audit` event.
+- Contact page now asks for industry, approximate monthly inquiry volume, current CRM/phone stack, and target timeline; its displayed email now matches the primary contact address.
+- Zoho Web-to-Lead form prompts for useful project context and adds a whitelisted service-interest label to the Description field at submission time. This preserves the existing Zoho field contract and avoids inventing new CRM custom fields.
+
+These changes are committed to `main`. Validate the live CTA destinations and submit a controlled test lead before treating the Zoho handoff as verified. Analytics remains consent-gated. No automated nurture or SMS was enabled.
