@@ -100,7 +100,7 @@ export default function Contact() {
               <span className="text-gradient-primary text-shadow-neon">CONTACT</span> US
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Tell us what you want to improve with AI, automation, or cloud engineering. We’ll follow up by email.
+              Tell us what you want to improve with AI, automation, or cloud engineering. Include your industry, approximate monthly inquiries, current CRM or phone system, and target timeline so we can recommend a useful next step.
             </p>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function Contact() {
               </div>
               <div className="rounded-2xl border border-accent/30 p-6 glass-vibrant">
                 <h3 className="mb-2 text-xl font-display font-bold">Prefer email?</h3>
-                <p className="text-muted-foreground">You can also email rmazin@mazinmind.digital. Meeting scheduling is temporarily unavailable.</p>
+                <p className="text-muted-foreground">You can also email info@mazinmind.digital. Meeting scheduling is temporarily unavailable.</p>
               </div>
             </div>
             <div className="glass-vibrant rounded-3xl p-6 md:p-8 shadow-elevated border border-primary/30">
