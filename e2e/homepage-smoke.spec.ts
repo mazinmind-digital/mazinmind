@@ -21,7 +21,6 @@ test("homepage renders SEO metadata and current form provider without meeting sc
     await page.getByRole("button", { name: /Decline Optional/i }).click();
   }
 
-  // No legacy CRM tracking script is loaded; analytics uses Google Analytics when configured.
   await expect(page.locator("script#hs-script-loader")).toHaveCount(0);
   await expect(page.locator("script[src*='hs-scripts.com']")).toHaveCount(0);
 
@@ -29,7 +28,6 @@ test("homepage renders SEO metadata and current form provider without meeting sc
   await expect(page.locator("#webform7682332000000705001")).toBeVisible();
   const zohoForm = page.locator("form#webform7682332000000705001");
   await expect(zohoForm).toHaveAttribute("action", "https://crm.zoho.com/crm/WebToLeadForm");
-  // The form is embedded on /contact, so successful submission must redirect the top-level page.
   await expect(zohoForm).toHaveAttribute("target", "_top");
   await expect(zohoForm.locator("input[name='Last Name']")).toHaveCount(1);
   await expect(zohoForm.locator("input[name='Email']")).toHaveCount(1);
@@ -62,9 +60,8 @@ test("homepage renders SEO metadata and current form provider without meeting sc
   expect(capturedZohoPayload).toContain("https%3A%2F%2Fmazinmind.digital%2Fzoho-form-success.html");
 });
 
-
 test("Zoho success page records a lead conversion only with analytics consent", async ({ page }) => {
-  await page.route(/https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+/, async (route) => {
+  await page.route(/https:\/\/www\\.googletagmanager\\.com\/gtag\/js\\?id=G-[A-Z0-9]+/, async (route) => {
     await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
   });
 
@@ -95,20 +92,20 @@ test("Zoho success page does not load analytics without consent", async ({ page 
   expect(dataLayerExists).toBe(false);
 });
 
-test("AI receptionist landing pages remain keyboard accessible on mobile", async ({ page }) => {
+test("AI receptionist landing pages keep primary actions keyboard accessible on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/ai-receptionist-boston");
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const demoButton = page.getByRole("button", { name: "Explore the Demo" });
-  const auditButton = page.getByRole("button", { name: "Request a Revenue Leak Audit" });
-  await expect(demoButton).toBeVisible();
-  await expect(auditButton).toBeVisible();
+  const demoLink = page.getByRole("link", { name: "Explore the Demo" });
+  const auditLink = page.getByRole("link", { name: "Request a Revenue Leak Audit" });
+  await expect(demoLink).toBeVisible();
+  await expect(auditLink).toBeVisible();
 
-  await demoButton.focus();
-  await expect(demoButton).toBeFocused();
-  await auditButton.focus();
-  await expect(auditButton).toBeFocused();
+  await demoLink.focus();
+  await expect(demoLink).toBeFocused();
+  await auditLink.focus();
+  await expect(auditLink).toBeFocused();
 
   const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(mobileOverflow).toBe(false);
