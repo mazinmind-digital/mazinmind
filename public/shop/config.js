@@ -1,0 +1,2 @@
+/* Public storefront configuration only. Never put Admin API tokens or Stripe secret keys here. */
+window.MAZINMIND_SHOP_CONFIG = { shopDomain: "YOUR-STORE.myshopify.com", storefrontAccessToken: "ADD_PUBLIC_STOREFRONT_ACCESS_TOKEN", apiVersion: "2025-10", currency: "USD" };
