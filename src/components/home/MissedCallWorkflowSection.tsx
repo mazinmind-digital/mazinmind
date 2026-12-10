@@ -10,7 +10,7 @@ const workflowSteps = [
   {
     icon: MessageSquare,
     title: "AI Responds",
-    description: "Answers or routes via SMS/email",
+    description: "Configured assistant answers or routes",
   },
   {
     icon: CheckCircle,
@@ -25,16 +25,16 @@ const workflowSteps = [
 ];
 
 const capabilities = [
-  "After-hours call handling",
-  "Missed-call SMS recovery",
-  "Lead qualification",
+  "After-hours intake design",
+  "Missed-call follow-up workflows",
+  "Lead qualification rules",
   "Approved FAQ handling",
-  "Appointment requests",
-  "Human escalation",
+  "Appointment request routing",
+  "Human escalation paths",
   "Owner notifications",
-  "CRM integration",
+  "CRM integration planning",
   "Conversation summaries",
-  "Automated lead follow-up",
+  "Follow-up automation",
 ];
 
 export function MissedCallWorkflowSection() {
@@ -49,7 +49,7 @@ export function MissedCallWorkflowSection() {
             MazinMind Missed-Call Revenue Rescue
           </h2>
           <p className="text-lg text-muted-foreground">
-            Automatically capture and respond to every missed opportunity before your competitors do.
+            Design a reliable response path for the calls and inquiries your team cannot answer right away.
           </p>
         </div>
 
