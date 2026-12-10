@@ -105,3 +105,8 @@ A second pass corrected the service-page lead paths and improved CRM context:
 - Zoho Web-to-Lead form prompts for useful project context and adds a whitelisted service-interest label to the Description field at submission time. This preserves the existing Zoho field contract and avoids inventing new CRM custom fields.
 
 These changes are committed to `main`. Validate the live CTA destinations and submit a controlled test lead before treating the Zoho handoff as verified. Analytics remains consent-gated. No automated nurture or SMS was enabled.
+
+
+## Messaging accuracy review — 2026-12-09
+
+Reviewed the public-facing capability language against the current implementation status. Updated the homepage workflow and benefits sections plus the home-services page to describe these as configurable workflows and potential outcomes, rather than implying every phone/SMS/CRM integration is already live. The Boston AI receptionist page already discloses that the browser demo is simulated and live integrations require separate configuration and testing. Preserve that distinction in future marketing copy and sales conversations.
