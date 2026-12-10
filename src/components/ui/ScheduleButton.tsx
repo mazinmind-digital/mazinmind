@@ -24,7 +24,9 @@ export function ScheduleButton({
 
     onClick?.();
 
-    if (url) {
+    if (url?.startsWith("/")) {
+      window.location.assign(url);
+    } else if (url) {
       window.open(url, "_blank", "noopener,noreferrer");
     } else {
       window.location.assign("/contact?interest=consultation");
