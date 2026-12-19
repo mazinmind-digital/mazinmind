@@ -1,0 +1,72 @@
+{
+  "slug": "ai-emergency-communications-small-business",
+  "title": "How AI Can Help Small Businesses Communicate During an Emergency",
+  "seoTitle": "AI for Emergency Communications: A Small-Business Guide",
+  "excerpt": "Use AI to draft closure notices, handle routine inquiries, and keep customers informed during a disruption without replacing official emergency alerts.",
+  "category": "Emergency Management",
+  "tags": [
+    "AI Emergency Communications",
+    "Small Business",
+    "AI Receptionist",
+    "Operational Resilience"
+  ],
+  "author": "MazinMind Editorial",
+  "publishedAt": "2026-12-19T12:00:00-05:00",
+  "readingTimeMinutes": 4,
+  "image": "/images/blog/ai-emergency-communications-graffiti.webp",
+  "imageAlt": "Neon illustration of storefronts and a verified customer-message workflow with the MazinMind robot logo.",
+  "canonicalPath": "/blog/ai-emergency-communications-small-business/",
+  "content": {
+    "intro": [
+      "A broken water main opened a sinkhole in Sunset Park, Brooklyn, on December 18. Authorities evacuated four buildings, and repair work continued Saturday morning. For a local business, a disruption like this can mean answering the same questions while circumstances are changing: Are you open? Is my appointment still on? Where can I find an official update? Associated Press: https://apnews.com/article/d7c44b4efd257b1e108cdf2a3c161123. ABC7 New York: https://abc7ny.com/post/massive-sinkhole-forms-water-main-break-brooklyn/20178343/",
+      "AI can help a small team draft customer updates and sort routine inquiries. It should never be the source of evacuation instructions, safety advice, or reopening decisions. The workflow below is an example, not a claim that AI was used in Brooklyn. For official updates, use Notify NYC: https://portal.311.nyc.gov/article/?kanumber=KA-01082 and the relevant city agency."
+    ],
+    "sections": [
+      {
+        "heading": "Start with one verified update",
+        "paragraphs": [
+          "The first thing you need is not a chatbot. It’s one person responsible for keeping a short status record current. Give that person a place to log:",
+          "Keep official agency guidance separate from your business decisions. A city notice can tell you which street is closed; it can’t tell you whether your own team is ready to reopen."
+        ],
+        "bullets": [
+          "What authorities confirmed: Save the source link, publication time, and the part that affects your business.",
+          "What your business decided: Record your own operating hours, appointment changes, and the next time someone will check for updates.",
+          "What remains unknown: If no one has approved a reopening time, write “not confirmed.” Don’t leave a blank for the AI to fill."
+        ]
+      },
+      {
+        "heading": "Draft once, review once, then reuse",
+        "paragraphs": [
+          "Give an AI writing assistant the verified record, not a feed of neighborhood posts. Ask it to draft a short website notice, a version for customer messages, and a one-sentence phone script. Tell it to use only the approved facts and put anything missing in a separate list for the reviewer.",
+          "Here’s a fictional example, not a statement about a specific Brooklyn business:",
+          "Website notice: We’re rescheduling in-person appointments today. If you’re booked, we’ll contact you about a new time. We haven’t confirmed when in-person service will resume. We’ll update this page by 4 p.m. Eastern.",
+          "The line that matters most is “We’ll update this page by 4 p.m.” It gives customers a time to check again without pretending you know when service will return. A person should approve the message before it goes out or replaces the existing notice."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Automate the routine questions, not the judgment calls",
+        "paragraphs": [
+          "An AI receptionist can repeat your approved hours and collect a callback request. A prompt about safety, re-entry, water quality, or which route to take belongs with the official agency, not the receptionist. If the notice is stale, the system should stop answering from it and direct people to the official source or an available staff member.",
+          "Build a backup for the moments when automation itself isn’t available. Keep a plain-text notice, a copy of the phone greeting, and a contact list accessible without relying on the same dashboard. Collect only the information needed for follow-up; don’t drop customer records or sensitive details into a general-purpose AI tool just to draft a status update.",
+          "This isn’t just a tone issue. NIST’s generative AI risk profile documents how a system can confidently produce false information, even when it’s meant to summarize a source. In an emergency, an invented reopening time or a mistaken street name can send someone in the wrong direction. NIST Generative AI Risk Management Profile: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Test the workflow on a quiet day",
+        "paragraphs": [
+          "Run a 15-minute drill with a fictional closure. Give a staff member two conflicting updates, an old website notice, and a customer asking for a callback. Check whether the process:",
+          "Track the time to your first approved update, not your first draft. If you can send verified information more quickly without creating a second review burden, that’s a useful application of AI."
+        ],
+        "bullets": [
+          "Flags the conflicting information instead of choosing a version.",
+          "Removes or expires the stale notice.",
+          "Sends the routine callback request to the right person.",
+          "Keeps every outward message on hold until a human approves it."
+        ]
+      }
+    ],
+    "conclusion": "For everyday preparation, see how an AI receptionist can route routine calls: https://mazinmind.digital/ai-receptionist. To review gaps in lead response, try the Revenue Loss Assessment: https://mazinmind.digital/revenue-loss-assessment. Neither replaces an emergency plan or official guidance."
+  }
+}
