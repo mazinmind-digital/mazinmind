@@ -1,5 +1,6 @@
 export type AnalyticsEventName =
   | "audit_cta_click"
+  | "audit_assessment_completed"
   | "blueprint_cta_click"
   | "book_consultation"
   | "click_phone"
