@@ -55,6 +55,10 @@ const commonInstallKnowledge: KnowledgeEntry[] = [
 ];
 
 const mazinMindKnowledge: KnowledgeEntry[] = [
+  { id: "pricing", keywords: ["pricing", "how much", "cost", "price", "rates", "quote", "budget"], answer: "Pricing depends on workflow complexity, integrations, and expected volume. We’ll help you scope a solution and provide a proposal rather than invent a price.", links: [{ label: "Explore services", href: "/services" }], nextPrompts: ["Request follow-up"] },
+  { id: "business-hours", keywords: ["hours", "where are you", "location", "phone number", "email address", "office", "boston"], answer: "MazinMind Digital is based in Boston, Massachusetts. Our published business hours are Monday–Friday, 9 AM–6 PM Eastern. Email info@mazinmind.digital or call 617-453-8776.", links: [{ label: "Contact information", href: "/contact" }], nextPrompts: ["Request follow-up"] },
+  { id: "cloud-devops", keywords: ["devops", "cloud", "ci/cd", "kubernetes", "infrastructure", "aws", "deployment"], answer: "MazinMind offers cloud engineering and DevOps consulting, including infrastructure, delivery pipelines, operational reliability and automation. A human can help scope your environment and requirements.", links: [{ label: "Cloud & DevOps", href: "/services/devops-cloud" }], nextPrompts: ["Request follow-up"] },
+  { id: "lead-follow-up", keywords: ["lead follow-up", "follow up", "follow-up", "crm", "zoho", "leads", "pipeline"], answer: "We design workflows that capture and qualify leads, route inquiries into a CRM, and help teams follow up. SMS and booking depend on approved integrations; this website can send a human follow-up request.", links: [{ label: "Lead follow-up automation", href: "/lead-follow-up-automation" }], nextPrompts: ["Request follow-up"] },
   {
     id: "what-mazinmind-does",
     keywords: ["what do you do", "services", "help", "offer", "mazinmind"],
@@ -65,9 +69,9 @@ const mazinMindKnowledge: KnowledgeEntry[] = [
   {
     id: "ai-receptionist",
     keywords: ["ai receptionist", "receptionist", "missed call", "after hours", "answer calls"],
-    answer: "The AI receptionist workflow is designed to capture routine inquiries, collect approved service details, qualify requests, and route exceptions to a human. The current website demo is simulated. Live phone, SMS, calendar, and CRM actions are not enabled yet, and telephony is intentionally out of scope for this launch.",
+    answer: "The AI receptionist workflow is designed to capture routine inquiries, collect approved service details, qualify requests, and route exceptions to a human. The current website demo is simulated. The live website receptionist can accept a follow-up inquiry through Zoho CRM. Phone, SMS, and calendar actions are not enabled; telephony is intentionally out of scope for this launch.",
     links: [{ label: "View receptionist details", href: "/ai-receptionist" }, { label: "Boston service-business version", href: "/ai-receptionist-boston" }],
-    nextPrompts: ["What can it answer?", "Can it book appointments?"],
+    nextPrompts: ["Request follow-up", "Can it book appointments?"],
   },
   {
     id: "appointment-booking",
@@ -142,8 +146,8 @@ export const chatTenants: Record<string, ChatTenant> = {
     id: "mazinmind",
     displayName: "MazinMind Digital",
     industry: "AI automation and consulting",
-    greeting: "Hi! I’m MazinMind’s website assistant. I can explain our AI receptionist workflow, the Revenue Leak Audit, and how to reach a human. I’ll be clear about what is live and what still needs configuration.",
-    visitorPrompts: ["How does the AI receptionist work?", "I want a revenue leak audit", "Can I talk to a human?"],
+    greeting: "Hi! I’m MazinMind’s virtual receptionist. I can answer questions about our services, show you the Revenue Loss Assessment, or take an inquiry for our team to follow up. Please keep personal details out of chat; use Request follow-up to send them to us.",
+    visitorPrompts: ["How does the AI receptionist work?", "I want a revenue leak audit", "Request follow-up"],
     knowledge: mazinMindKnowledge,
   },
   "james-corkery": {
@@ -170,4 +174,10 @@ export function getChatReply(message: string, mode: ChatMode, siteId = "mazinmin
   const ranked = entries.map((entry) => ({ entry, score: entry.keywords.reduce((score, keyword) => score + (query.includes(keyword) ? keyword.length : 0), 0) })).sort((a, b) => b.score - a.score);
   const match = ranked[0]?.score ? ranked[0].entry : mode === "install" ? commonInstallKnowledge[0] : tenant.knowledge[tenant.knowledge.length - 1];
   return { answer: match.answer, links: match.links, nextPrompts: match.nextPrompts };
+}
+
+// Model output is only a topic ID. All public answers remain in this reviewed knowledge pack.
+export function getMazinMindReplyByTopic(topic: string): ChatReply | null {
+  const entry = mazinMindKnowledge.find(item => item.id === topic);
+  return entry ? { answer: entry.answer, links: entry.links, nextPrompts: entry.nextPrompts } : null;
 }

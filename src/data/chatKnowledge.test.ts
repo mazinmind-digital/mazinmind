@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getChatReply, getTenant } from "./chatKnowledge";
+import { getChatReply, getMazinMindReplyByTopic, getTenant } from "./chatKnowledge";
 
 describe("tenant chat knowledge", () => {
   it("keeps MazinMind and James Corkery answers isolated", () => {
@@ -7,8 +7,15 @@ describe("tenant chat knowledge", () => {
     const james = getChatReply("What electrical services do you offer?", "visitor", "james-corkery");
 
     expect(mazinmind.answer).toMatch(/website demo is simulated/i);
+    expect(mazinmind.answer).toMatch(/Zoho CRM/i);
     expect(james.answer).not.toMatch(/Revenue Leak Audit/i);
     expect(james.answer).toMatch(/knowledge pack has not been approved/i);
+  });
+
+  it("maps only approved model topic IDs to website answers", () => {
+    expect(getMazinMindReplyByTopic("pricing")?.answer).toMatch(/pricing depends/i);
+    expect(getMazinMindReplyByTopic("I booked your flight")).toBeNull();
+    expect(getMazinMindReplyByTopic("unknown")).toBeNull();
   });
 
   it("does not guess for an unconfigured customer tenant", () => {

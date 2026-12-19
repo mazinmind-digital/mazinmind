@@ -83,6 +83,7 @@ export default function AiReceptionistDemo() {
             <aside className="rounded-3xl border border-primary/25 bg-card/90 p-6 shadow-card sm:p-8">
               <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/15 text-primary"><Headphones size={23} /></span><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Self-service demo</p><h1 className="text-3xl font-display font-bold tracking-wide">Try the intake flow</h1></div></div>
               <p className="mt-5 text-muted-foreground">Choose a caller scenario, provide sample details, and see the structured handoff a business can review.</p>
+              <Link to="/chat?mode=visitor&site=mazinmind" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">Open the live website receptionist <ArrowRight size={16} /></Link>
               <div className="mt-7 space-y-3">
                 {scenarios.map((scenario) => <button key={scenario.id} type="button" onClick={() => { setIntent(scenario.id); setComplete(false); }} className={`w-full rounded-2xl border p-4 text-left transition ${intent === scenario.id ? "border-primary bg-primary/10" : "border-border bg-background/60 hover:border-primary/50"}`}>
                   <span className="block font-semibold">{scenario.title}</span><span className="mt-1 block text-sm text-muted-foreground">{scenario.urgency}</span>
