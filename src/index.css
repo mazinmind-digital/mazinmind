@@ -628,3 +628,34 @@
       0 0 40px hsl(340 95% 65% / 0.4);
   }
 }
+
+/* Print a readable Revenue Leak Audit report, without navigation or lead forms. */
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  body { background: white !important; }
+  body * { visibility: hidden; }
+  .audit-print-report, .audit-print-report * { visibility: visible; }
+  .audit-print-report {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #10202d !important;
+    background: white !important;
+  }
+  .audit-print-report * {
+    color: #10202d !important;
+    background: transparent !important;
+    border-color: #cad4da !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .audit-print-report .audit-no-print, .audit-no-print * { display: none !important; }
+  .audit-print-report h1, .audit-print-report h2, .audit-print-report h3 {
+    break-after: avoid;
+  }
+  .audit-print-report li, .audit-print-report p { break-inside: avoid; }
+}
