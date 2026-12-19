@@ -8,6 +8,7 @@ export type AnalyticsEventName =
   | "generate_lead"
   | "landing_page_cta_click"
   | "request_audit"
+  | "revenue_audit_lead_submitted"
   | "scheduling_cta_click";
 
 type AnalyticsEventProperties = Record<string, string | number | boolean | undefined>;
