@@ -60,6 +60,15 @@ jobs:
       - name: SPA fallback for React Router
         run: cp dist/index.html dist/404.html
 
+      # GitHub Pages serves arbitrary SPA deep links using 404.html, which renders
+      # the application but returns HTTP 404. Give the audit's public landing URL
+      # a real 200 response for links, crawlers, and advertising attribution.
+      - name: Serve Revenue Leak Audit as a real 200 page
+        run: |
+          mkdir -p dist/revenue-loss-assessment
+          cp dist/index.html dist/revenue-loss-assessment/index.html
+          test -s dist/revenue-loss-assessment/index.html
+
       - name: Disable Jekyll
         run: touch dist/.nojekyll
 
