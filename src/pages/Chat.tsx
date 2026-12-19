@@ -11,6 +11,6 @@ export default function Chat() {
 
   return <main className="mm-chat-page">
     <Helmet><title>MazinMind Website Chat</title><meta name="robots" content="noindex, nofollow" /></Helmet>
-    <WebsiteChatWidget embedded initialMode={mode as ChatMode} siteName={siteName} siteId={siteId} />
+    <WebsiteChatWidget embedded initialMode={mode as ChatMode} siteName={siteName} siteId={siteId} initialIntake={searchParams.get("mode") === "intake"} />
   </main>;
 }

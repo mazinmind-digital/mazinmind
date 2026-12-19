@@ -7,6 +7,7 @@ describe("tenant chat knowledge", () => {
     const james = getChatReply("What electrical services do you offer?", "visitor", "james-corkery");
 
     expect(mazinmind.answer).toMatch(/website demo is simulated/i);
+    expect(mazinmind.answer).toMatch(/Zoho CRM/i);
     expect(james.answer).not.toMatch(/Revenue Leak Audit/i);
     expect(james.answer).toMatch(/knowledge pack has not been approved/i);
   });

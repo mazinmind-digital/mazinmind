@@ -49,7 +49,7 @@ export default function AiReceptionist() {
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               We design AI-assisted intake workflows that organize routine questions, capture useful details, and route exceptions to your team. Phone, SMS, calendar, and CRM actions are enabled only after the required integrations are configured and tested.
             </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-wrap gap-4">
               <ScheduleButton
                 analyticsEvent="landing_page_cta_click"
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
@@ -68,6 +68,7 @@ export default function AiReceptionist() {
               >
                 Explore the Demo
               </Link>
+              <Link to="/chat?mode=visitor&site=mazinmind" className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-primary/40 px-8 text-base font-bold text-primary"><MessageSquare size={18} /> Talk to the receptionist</Link>
             </div>
           </div>
 
