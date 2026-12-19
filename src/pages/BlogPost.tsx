@@ -80,7 +80,7 @@ export default function BlogPost() {
   }
 
   const siteUrl = "https://mazinmind.digital";
-  const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
+  const canonicalUrl = new URL(post.canonicalPath ?? `/blog/${post.slug}`, siteUrl).href;
   const absoluteImageUrl = new URL(post.ogImage ?? post.image, siteUrl).href;
   const publisherLogoUrl = new URL(mazinmindLogo, siteUrl).href;
   const articleSchema = {
@@ -132,7 +132,7 @@ export default function BlogPost() {
   return (
     <Layout>
       <Helmet>
-        <title>{`${post.title} | Mazinmind.Digital`}</title>
+        <title>{`${post.seoTitle ?? post.title} | Mazinmind.Digital`}</title>
         <meta name="description" content={post.excerpt} />
         <meta name="keywords" content={post.tags.join(", ")} />
         <meta property="og:type" content="article" />
@@ -187,7 +187,7 @@ export default function BlogPost() {
           <div className="h-72 md:h-[460px] rounded-3xl overflow-hidden border border-border">
             <img
               src={post.image}
-              alt={post.title}
+              alt={post.imageAlt ?? post.title}
               className="w-full h-full object-cover"
             />
           </div>
