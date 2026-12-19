@@ -13,28 +13,35 @@ type TurnstileOptions = {
   "timeout-callback": () => void;
 };
 type TurnstileApi = {
-  ready: (callback: () => void) => void;
   render: (container: HTMLElement, options: TurnstileOptions) => string;
   remove: (id: string) => void;
 };
 
-const getApi = () => (window as Window & { turnstile?: TurnstileApi }).turnstile;
+type TurnstileWindow = Window & { turnstile?: TurnstileApi; mmReceptionistTurnstileLoaded?: () => void };
+const challengeWindow = () => window as TurnstileWindow;
 let scriptPromise: Promise<TurnstileApi> | null = null;
 function loadTurnstile() {
-  const existing = getApi();
-  if (existing) return new Promise<TurnstileApi>(resolve => existing.ready(() => resolve(existing)));
   if (scriptPromise) return scriptPromise;
   scriptPromise = new Promise<TurnstileApi>((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    const win = challengeWindow();
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=mmReceptionistTurnstileLoaded";
     script.async = true;
-    const timeout = window.setTimeout(() => { script.remove(); reject(new Error("Verification timed out")); }, 12000);
-    script.onload = () => {
-      const api = getApi();
-      if (!api) { window.clearTimeout(timeout); script.remove(); reject(new Error("Verification unavailable")); return; }
-      api.ready(() => { window.clearTimeout(timeout); resolve(api); });
+    const finish = () => {
+      window.clearTimeout(timeout);
+      delete win.mmReceptionistTurnstileLoaded;
     };
-    script.onerror = () => { window.clearTimeout(timeout); script.remove(); reject(new Error("Verification unavailable")); };
+    const fail = () => { finish(); script.remove(); reject(new Error("Verification unavailable")); };
+    const timeout = window.setTimeout(fail, 12000);
+    // Use Turnstile's documented explicit onload hook. ready() is incompatible
+    // with an asynchronously loaded script and can throw before loading finishes.
+    win.mmReceptionistTurnstileLoaded = () => {
+      const api = win.turnstile;
+      if (!api) { fail(); return; }
+      finish();
+      resolve(api);
+    };
+    script.onerror = fail;
     document.head.appendChild(script);
   }).catch(error => { scriptPromise = null; throw error; });
   return scriptPromise;
