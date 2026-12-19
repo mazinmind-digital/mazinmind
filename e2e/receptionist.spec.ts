@@ -11,13 +11,14 @@ test("website receptionist routes a consented inquiry through the existing Zoho 
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText(/live website receptionist can accept/i)).toBeVisible();
   await page.getByRole("tab", { name: "Request follow-up" }).click();
+  const intake = page.locator(".mm-receptionist-intake");
   await expect(page.getByRole("button", { name: "Send inquiry" })).toBeDisabled();
-  await page.getByLabel("First name", { exact: true }).fill("Alex");
-  await page.getByLabel("Last name", { exact: true }).fill("Test");
-  await page.getByLabel("Email", { exact: true }).fill("receptionist-test@example.com");
-  await page.getByLabel("Company", { exact: true }).fill("MazinMind QA");
-  await page.getByLabel("What should we know?").fill("Synthetic test for missed calls");
-  await page.getByRole("checkbox").check();
+  await intake.getByLabel("First name", { exact: true }).fill("Alex");
+  await intake.getByLabel("Last name", { exact: true }).fill("Test");
+  await intake.getByLabel("Email", { exact: true }).fill("receptionist-test@example.com");
+  await intake.getByLabel("Company", { exact: true }).fill("MazinMind QA");
+  await intake.getByLabel("What should we know?").fill("Synthetic test for missed calls");
+  await intake.getByRole("checkbox").check();
   let posted = "";
   let count = 0;
   await page.route("https://crm.zoho.com/crm/WebToLeadForm", async route => {
