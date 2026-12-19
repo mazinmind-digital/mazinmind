@@ -36,7 +36,7 @@ type PolicySection = {
   points: string[];
 };
 
-const PRIVACY_UPDATED = "February 11, 2026";
+const PRIVACY_UPDATED = "December 19, 2026";
 const TERMS_UPDATED = "February 11, 2026";
 const COOKIE_STORAGE_KEY = "mazinmind_cookie_preferences_v1";
 
@@ -46,7 +46,8 @@ const privacySections: PolicySection[] = [
     points: [
       "We may collect information you provide directly, such as your name, email, phone number, company name, and project details when you submit forms, request consultations, or contact us.",
       "We may collect technical information automatically, including browser type, device type, pages viewed, approximate location from IP address, and interaction data.",
-      "Website form submissions are processed by the service providers currently configured to receive those submissions.",
+      "Website form submissions are processed by our configured CRM, Zoho. Receptionist follow-up inquiries are submitted only when you choose to send them.",
+      "The optional enhanced website receptionist submits short public questions to Cloudflare Workers AI for topic matching, after a Cloudflare Turnstile security check. Please do not include personal information, credentials, or confidential business details in chat. Contact details are submitted separately to Zoho, not the AI model.",
     ],
   },
   {
@@ -78,6 +79,7 @@ const privacySections: PolicySection[] = [
     heading: "5. Data Retention and Security",
     points: [
       "We retain information for as long as reasonably necessary for business and legal purposes.",
+      "The website receptionist does not store chat transcripts or model outputs in its application database. Cloudflare processes questions and may retain operational metadata or other data as described in its terms and privacy policy. The inference budget stores only aggregate request counts. Standard knowledge answers are available without using the AI feature.",
       "We use reasonable administrative, technical, and organizational safeguards; however, no internet transmission or storage method is guaranteed to be fully secure.",
     ],
   },

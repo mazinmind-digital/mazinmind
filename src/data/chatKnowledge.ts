@@ -175,3 +175,9 @@ export function getChatReply(message: string, mode: ChatMode, siteId = "mazinmin
   const match = ranked[0]?.score ? ranked[0].entry : mode === "install" ? commonInstallKnowledge[0] : tenant.knowledge[tenant.knowledge.length - 1];
   return { answer: match.answer, links: match.links, nextPrompts: match.nextPrompts };
 }
+
+// Model output is only a topic ID. All public answers remain in this reviewed knowledge pack.
+export function getMazinMindReplyByTopic(topic: string): ChatReply | null {
+  const entry = mazinMindKnowledge.find(item => item.id === topic);
+  return entry ? { answer: entry.answer, links: entry.links, nextPrompts: entry.nextPrompts } : null;
+}

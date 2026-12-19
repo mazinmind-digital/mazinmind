@@ -193,6 +193,9 @@
   .mm-intake-consent input { accent-color: hsl(var(--primary)); flex-shrink: 0; margin-top: .15rem; }
   .mm-intake-submit { display: flex; width: 100%; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .8rem; background: var(--gradient-primary); color: hsl(var(--primary-foreground)); font-weight: 700; }
   .mm-intake-submit:disabled { opacity: .5; cursor: not-allowed; }
+  .mm-chat-ai-settings { padding: .25rem .8rem .5rem; font-size: .72rem; line-height: 1.35; }
+  .mm-chat-ai-settings input { accent-color: hsl(var(--primary)); margin-top: .1rem; }
+  .mm-receptionist-challenge { width: 100%; overflow: hidden; margin-top: .25rem; }
   .mm-chat-page { min-height: calc(100vh - 2rem); display: grid; place-items: center; padding: 1rem; background: hsl(var(--background)); }
 
   @media (max-width: 640px) {

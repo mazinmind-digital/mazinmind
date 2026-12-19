@@ -24,9 +24,13 @@ test("website receptionist routes a consented inquiry through the existing Zoho 
   await page.route("https://crm.zoho.com/crm/WebToLeadForm", async route => {
     posted = route.request().postData() ?? "";
     count += 1;
-    await route.fulfill({ status: 302, headers: { location: new URL("/zoho-form-success.html", baseURL ?? "http://127.0.0.1:4173").href } });
+    await route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Mock Zoho</title>" });
   });
   await page.getByRole("button", { name: "Send inquiry" }).click();
+  await expect.poll(() => posted).toContain("receptionist-test%40example.com");
+  // Model the provider redirect explicitly: cross-origin mocked redirects to loopback
+  // can be blocked by browser private-network checks in CI.
+  await page.locator("iframe[title=\"Zoho form submission\"]").evaluate((frame, url) => { (frame as HTMLIFrameElement).src = url; }, new URL("/zoho-form-success.html", baseURL ?? "http://127.0.0.1:4173").href);
   await expect(page.getByRole("heading", { name: "Inquiry received" })).toBeVisible();
   expect(count).toBe(1);
   expect(new URLSearchParams(posted).get("Email")).toBe("receptionist-test@example.com");

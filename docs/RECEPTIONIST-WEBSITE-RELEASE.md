@@ -1,6 +1,6 @@
 # MazinMind website receptionist — website MVP
 
-The site-wide panel uses the existing approved knowledge answers and the MazinMind-specific follow-up intake. This is a live web intake, not the separate simulated caller demo and not an unrestricted AI model or telephone system.
+The site-wide panel uses the existing approved knowledge answers and the MazinMind-specific follow-up intake. This is a live web intake with optional model-assisted topic routing, not the separate simulated caller demo and not an unrestricted AI model or telephone system.
 
 ## Lead routing
 
@@ -8,7 +8,7 @@ The site-wide panel uses the existing approved knowledge answers and the MazinMi
 - The form requires permission to respond to the inquiry (not SMS or marketing consent). No transcript or automatic contact submission.
 - Existing Zoho Web-to-Lead helper submits the approved fields; the description includes the receptionist source and qualification details. Confirmation is shown only on the expected same-origin redirect. A failed confirmation is labeled uncertain, with direct-contact fallback and no automatic retries.
 - Input is in component memory only, not browser storage. Third-party tenant chat configurations do not expose MazinMind's lead form.
-- The site CSP allows the existing Zoho CRM host as a frame destination. No new keys, backend or provider costs.
+- The site CSP allows the existing Zoho CRM host as a frame destination. The public Turnstile sitekey is not a secret. The verification secret lives in the Worker secret store; the website AI endpoint has an application quota and no paid-provider fallback.
 
 ## Public paths
 
@@ -23,6 +23,6 @@ Unit tests check qualification mapping and consent. Playwright intercepts Zoho s
 
 ## Remaining production gates
 
-The separate receptionist demo repository already contains a Cloudflare Workers AI backend prototype and a security review. Public generative AI requires an approved identity/abuse-control model, validated Turnstile and quotas, privacy and retention approval, and deployment testing. Do not enable model inference or send inquiry PII to model providers until those gates are addressed.
+The separate receptionist repo now includes the protected website classifier Worker. On the canonical production origin only, a visitor can opt in to enhanced AI routing. The provider receives only a capped public question, verified by Turnstile; the model returns an allowlisted topic ID, never a generated reply. The frontend displays an approved answer and uses local knowledge on any model error (including quota or failed verification). The Worker stores only aggregate budget counters. No CRM details go to the model. Production acceptance requires a successful real Turnstile request and replay rejection; review account usage, vendor terms and privacy policy before broad rollout. The earlier security gates remain for production customer data and multi-tenant systems.
 
 Inbound phone/SMS, appointment booking, customer-specific credentials, multi-tenant authenticated data and dashboards are not enabled by this change. Continue using the existing integration architecture and security review before connecting those systems.
