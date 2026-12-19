@@ -1,7 +1,7 @@
 export const RECEPTIONIST_AI_ENDPOINT = "https://mazinmind-receptionist-api.randocommando1976.workers.dev/api/v1/classify";
 
 export function containsPrivateDetails(question: string): boolean {
-  return /(?:\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|\d[\d\s().+\-]{6,}\d|https?:\/\/|\b(?:password|api\s*key|social security|credit card|my name is|my address|my phone|my email)\b)/i.test(question);
+  return /(?:\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b|\d[\d\s().+-]{6,}\d|https?:\/\/|\b(?:password|api\s*key|social security|credit card|my name is|my address|my phone|my email)\b)/i.test(question);
 }
 
 export async function classifyReceptionistQuestion(question: string, token: string, signal?: AbortSignal): Promise<string | null> {
