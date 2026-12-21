@@ -184,13 +184,22 @@ export default function BlogPost() {
             </span>
           </div>
 
-          <div className="h-72 md:h-[460px] rounded-3xl overflow-hidden border border-border">
-            <img
-              src={post.image}
-              alt={post.imageAlt ?? post.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <figure>
+            <div className={post.imageCaption
+              ? "rounded-3xl overflow-hidden border border-border"
+              : "h-72 md:h-[460px] rounded-3xl overflow-hidden border border-border"}>
+              <img
+                src={post.image}
+                alt={post.imageAlt ?? post.title}
+                className={post.imageCaption ? "w-full h-auto" : "w-full h-full object-cover"}
+              />
+            </div>
+            {post.imageCaption ? (
+              <figcaption className="text-sm text-muted-foreground mt-2">
+                {post.imageCaption}
+              </figcaption>
+            ) : null}
+          </figure>
         </div>
       </section>
 

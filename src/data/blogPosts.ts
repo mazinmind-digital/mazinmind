@@ -1,3 +1,4 @@
+import emergencyTranslation from "./ai-translation-emergency-updates.json";
 import emergencyCommunications from "./ai-emergency-communications.json";
 import heroGraffiti from "@/assets/hero-graffiti.jpg";
 import aiMask from "@/assets/ai-mask.png";
@@ -48,6 +49,7 @@ export type BlogPost = {
   image: string;
   thumbnail?: string;
   imageAlt?: string;
+  imageCaption?: string;
   canonicalPath?: string;
   seoTitle?: string;
   ogImage?: string;
@@ -56,6 +58,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  emergencyTranslation,
   emergencyCommunications,
   {
     slug: "how-ai-is-used-during-severe-weather-events-and-blizzards",
