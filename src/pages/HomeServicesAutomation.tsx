@@ -61,10 +61,10 @@ export default function HomeServicesAutomation() {
               </ScheduleButton>
               <ScheduleButton
                 analyticsEvent="landing_page_cta_click"
-                url="/revenue-loss-assessment"
+                url="/revenue-loss-assessment/"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-primary/40 px-8 text-base font-bold text-primary"
               >
-                Request a Revenue Leak Audit
+                Free Revenue Leak Audit
               </ScheduleButton>
             </div>
           </div>

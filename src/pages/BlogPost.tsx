@@ -36,16 +36,18 @@ const renderTextWithLinks = (text: string): ReactNode =>
     }
 
     const { clean, trailing } = splitTrailingPunctuation(part);
+    const isRevenueAudit = /^https:\/\/mazinmind\.digital\/revenue-loss-assessment\/?$/.test(clean);
+    const href = isRevenueAudit ? "https://mazinmind.digital/revenue-loss-assessment/" : clean;
 
     return [
       <a
         key={`${clean}-${index}`}
-        href={clean}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors break-all"
       >
-        {clean}
+        {isRevenueAudit ? "Free Revenue Leak Audit" : clean}
       </a>,
       trailing,
     ];

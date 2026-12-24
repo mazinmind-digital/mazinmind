@@ -77,11 +77,11 @@ export function RevenueLeakAuditSection() {
             {/* CTA */}
             <div className="text-center">
               <Link
-                to="/revenue-loss-assessment"
+                to="/revenue-loss-assessment/"
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-12 text-base font-bold tracking-wide text-primary-foreground glow-primary hover:opacity-90"
-                aria-label="Request Your Revenue Leak Audit"
+                aria-label="Free Revenue Leak Audit"
               >
-                Start Your Revenue Loss Assessment
+                Free Revenue Leak Audit
               </Link>
               <p className="mt-4 text-sm text-muted-foreground">
                 Browser-based estimate. No payment or submission required.

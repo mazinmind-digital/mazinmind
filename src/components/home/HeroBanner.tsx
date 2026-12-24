@@ -34,12 +34,12 @@ export default function HeroBanner() {
         </p>
         <div className="mb-8 flex flex-col items-center gap-4 sm:flex-row">
           <Link
-            to="/revenue-loss-assessment"
-            onClick={() => trackEvent("audit_cta_click", { cta_text: "Get a Revenue Leak Audit", cta_location: "homepage_hero" })}
+            to="/revenue-loss-assessment/"
+            onClick={() => trackEvent("audit_cta_click", { cta_text: "Free Revenue Leak Audit", cta_location: "homepage_hero" })}
             className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-8 text-base font-bold tracking-wide text-primary-foreground glow-primary hover:opacity-90"
-            aria-label="Start the free Revenue Loss Assessment"
+            aria-label="Free Revenue Leak Audit"
           >
-            Get a Revenue Leak Audit
+            Free Revenue Leak Audit
           </Link>
           <a
             href="#how-it-works"

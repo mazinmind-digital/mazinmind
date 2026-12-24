@@ -18,6 +18,13 @@ describe("tenant chat knowledge", () => {
     expect(getMazinMindReplyByTopic("unknown")).toBeNull();
   });
 
+  it("links the revenue audit reply to the exact free tool", () => {
+    expect(getMazinMindReplyByTopic("revenue-audit")?.links).toContainEqual({
+      label: "Free Revenue Leak Audit",
+      href: "/revenue-loss-assessment/",
+    });
+  });
+
   it("does not guess for an unconfigured customer tenant", () => {
     const tenant = getTenant("ice-cream-shop");
     const reply = getChatReply("What are your prices?", "visitor", "ice-cream-shop");

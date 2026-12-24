@@ -98,7 +98,7 @@ test("AI receptionist landing pages keep primary actions keyboard accessible on 
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   const demoLink = page.getByRole("link", { name: "Explore the Demo" });
-  const auditLink = page.getByRole("link", { name: "Request a Revenue Leak Audit" });
+  const auditLink = page.getByRole("link", { name: "Free Revenue Leak Audit" });
   await expect(demoLink).toBeVisible();
   await expect(auditLink).toBeVisible();
 

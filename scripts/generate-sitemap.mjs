@@ -15,7 +15,7 @@ const routes = [
   "/home-services-automation",
   "/ai-automation-contractors",
   "/lead-follow-up-automation",
-  "/revenue-loss-assessment",
+  "/revenue-loss-assessment/",
   "/services",
   "/services/ai-automation",
   "/services/ai-marketing",
@@ -68,9 +68,11 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 })[char]);
 const renderText = (value) => value.split(/(https?:\/\/[^\s]+)/g).map((part) => {
   if (!/^https?:\/\//.test(part)) return escapeHtml(part);
-  const href = part.replace(/[),.;:!?]+$/, "");
+  const rawHref = part.replace(/[),.;:!?]+$/, "");
+  const isRevenueAudit = /^https:\/\/mazinmind\.digital\/revenue-loss-assessment\/?$/.test(rawHref);
+  const href = isRevenueAudit ? base + "/revenue-loss-assessment/" : rawHref;
   return '<a class="text-primary underline break-all" href="' + escapeHtml(href) + '">' +
-    escapeHtml(href) + "</a>" + escapeHtml(part.slice(href.length));
+    escapeHtml(isRevenueAudit ? "Free Revenue Leak Audit" : href) + "</a>" + escapeHtml(part.slice(rawHref.length));
 }).join("");
 const paragraph = (value) => '<p class="my-4">' + renderText(value) + "</p>";
 const html = readFileSync("dist/index.html", "utf8");
