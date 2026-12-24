@@ -82,3 +82,48 @@ test("static receptionist entry files exist and serve the approved standalone mo
   await expect(page.getByText(/James Corkery Electrician Chat/)).toBeVisible();
   await expect(page.getByRole("tab", { name: "Request follow-up" })).toHaveCount(0);
 });
+
+test("receptionist wraps quick actions and long messages without horizontal scrolling", async ({ page }) => {
+  const assertNoHorizontalScroll = async () => {
+    const shell = page.locator(".mm-chat-shell:visible");
+    await expect(shell).toBeVisible();
+    const overflow = await shell.evaluate((element) => {
+      const sections = [element, ...element.querySelectorAll(".mm-chat-modebar, .mm-chat-messages, .mm-chat-message, .mm-chat-bubble, .mm-chat-quick-actions, .mm-chat-suggestions, .mm-chat-form")];
+      return sections.filter(node => node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 1).map(node => ({ className: node.className, scroll: node.scrollWidth, client: node.clientWidth }));
+    });
+    expect(overflow).toEqual([]);
+    const actions = shell.locator(".mm-chat-quick-actions");
+    await expect(actions).toHaveCSS("flex-wrap", "wrap");
+    const fit = await actions.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return Array.from(element.querySelectorAll("button")).every(button => {
+        const rect = button.getBoundingClientRect();
+        return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+      });
+    });
+    expect(fit).toBe(true);
+  };
+
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 840 });
+    await page.goto("/chat/?site=mazinmind&mode=visitor");
+    await assertNoHorizontalScroll();
+    await page.getByRole("textbox", { name: "Chat message" }).fill("unbroken".repeat(35));
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("unbroken".repeat(35), { exact: true })).toBeVisible();
+    await assertNoHorizontalScroll();
+    await page.getByRole("tab", { name: "Install support" }).click();
+    await page.getByRole("textbox", { name: "Chat message" }).fill("How do I install the chat?");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText(/<script src=/)).toBeVisible();
+    await assertNoHorizontalScroll();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const decline = page.getByRole("button", { name: /Decline Optional/i });
+  if (await decline.isVisible()) await decline.click();
+  await page.getByRole("button", { name: "Open MazinMind chat" }).click();
+  await assertNoHorizontalScroll();
+});
