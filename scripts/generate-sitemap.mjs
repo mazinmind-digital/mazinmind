@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const emergencyPost = JSON.parse(readFileSync(new URL("../src/data/ai-emergency-communications.json", import.meta.url), "utf8"));
 
 const translationPost = JSON.parse(readFileSync(new URL("../src/data/ai-translation-emergency-updates.json", import.meta.url), "utf8"));
-const staticPosts = [emergencyPost, translationPost];
+const outageRecoveryPost = JSON.parse(readFileSync(new URL("../src/data/ai-power-outage-order-recovery.json", import.meta.url), "utf8"));
+const staticPosts = [emergencyPost, translationPost, outageRecoveryPost];
 const base = "https://mazinmind.digital";
 
 const routes = [
