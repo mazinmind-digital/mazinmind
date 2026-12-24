@@ -54,3 +54,10 @@ The existing independent static storefront at `public/shop/` now renders the **a
 - `public/shop/index.html` and `public/shop/styles.css` use them responsively.
 
 **Not completed:** Shopify merchant account installation/connection; `public/shop/config.js` still contains placeholder Storefront API settings. Do not represent this as a live Shopify catalog/checkout. Actual Shopify store credentials, products, Printify connection, payment verification and live checkout testing remain required. The imagery for an Etsy banner is a distinct asset from the Shopify brand header and has not been uploaded to Shopify or Etsy.
+
+
+## Final visual simplification
+
+**Current user direction (2026-12-24):** The banner's upper-left corner must contain **only** the official website robot-head logo (`src/assets/mazinmind-logo.png`), not the MazinMind.Digital wordmark or a fabricated M symbol. Keep the established cinematic dragon/castle/warrior composition and all lower product-category elements intact; remove any extra brand text near the logo, improve spacing and avoid clutter. The banner remains concept art until exact final asset is approved and uploaded to an authorized merchant account.
+
+The Shopify `public/shop/` header and footer also display **only** the official robot-head artwork from `public/shop/mazinmind-logo.svg`, at responsive sizes. This supersedes earlier directions to pair the head with the wordmark.
