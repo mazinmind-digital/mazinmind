@@ -1,3 +1,4 @@
+import outageRecovery from "./ai-power-outage-order-recovery.json";
 import emergencyTranslation from "./ai-translation-emergency-updates.json";
 import emergencyCommunications from "./ai-emergency-communications.json";
 import heroGraffiti from "@/assets/hero-graffiti.jpg";
@@ -58,6 +59,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  outageRecovery,
   emergencyTranslation,
   emergencyCommunications,
   {
