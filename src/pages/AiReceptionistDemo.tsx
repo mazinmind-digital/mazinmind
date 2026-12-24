@@ -90,7 +90,7 @@ export default function AiReceptionistDemo() {
                 </button>)}
               </div>
               <div className="mt-8 rounded-2xl border border-border bg-background/50 p-4 text-sm text-muted-foreground"><div className="flex items-center gap-2 font-semibold text-foreground"><ShieldCheck size={17} className="text-primary" /> Demo boundaries</div><p className="mt-2">This browser demo does not place calls, send texts, book appointments, or retain the information entered here.</p></div>
-              <Link to="/revenue-loss-assessment" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">See the Revenue Loss Assessment <ArrowRight size={16} /></Link>
+              <Link to="/revenue-loss-assessment/" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Free Revenue Leak Audit <ArrowRight size={16} /></Link>
             </aside>
 
             <div className="rounded-3xl border border-border bg-background/70 p-4 shadow-elevated sm:p-6">

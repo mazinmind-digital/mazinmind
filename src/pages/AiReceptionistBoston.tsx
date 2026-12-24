@@ -63,10 +63,10 @@ export default function AiReceptionistBoston() {
                 Explore the Demo
               </Link>
               <Link
-                to="/revenue-loss-assessment"
+                to="/revenue-loss-assessment/"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-primary/40 px-8 text-base font-bold text-primary"
               >
-                Request a Revenue Leak Audit
+                Free Revenue Leak Audit
               </Link>
             </div>
           </div>

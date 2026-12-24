@@ -52,9 +52,10 @@ export default function AiAutomationContractors() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <ScheduleButton
                 analyticsEvent="landing_page_cta_click"
+                url="/revenue-loss-assessment/"
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
               >
-                Get a Free Audit
+                Free Revenue Leak Audit
               </ScheduleButton>
               <Link
                 to="/contact"
