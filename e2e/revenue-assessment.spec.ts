@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /** No real Zoho leads or payments are created by these tests. */
-async function completeAudit(page: Page) {
+async function completeAudit(page: Page, conversionRate = "10") {
   await page.goto("/revenue-loss-assessment");
   const cookieBanner = page.getByRole("heading", { name: /Cookie Preferences/i });
   if (await cookieBanner.isVisible()) {
@@ -14,7 +14,7 @@ async function completeAudit(page: Page) {
 
   await page.getByLabel("New leads per month").fill("100");
   await page.getByLabel("Average sale or contract value").fill("500");
-  await page.getByLabel("Lead-to-customer conversion rate").fill("10");
+  await page.getByLabel("Lead-to-customer conversion rate").selectOption(conversionRate);
   await page.getByRole("button", { name: /Continue/ }).click();
 
   await page.getByLabel(/Missed calls or inquiries per month/).fill("10");
@@ -41,6 +41,38 @@ test("audit estimates do not double count missed inquiries and do not treat staf
   await expect(page.locator(".audit-no-print").first()).toHaveCSS("display", "none");
 });
 
+test("conversion dropdown requires a choice, explains estimates, and preserves percentages", async ({ page }) => {
+  await page.goto("/revenue-loss-assessment");
+  const cookieBanner = page.getByRole("heading", { name: /Cookie Preferences/i });
+  if (await cookieBanner.isVisible()) {
+    await page.getByRole("button", { name: /Decline Optional/i }).click();
+  }
+  await page.getByRole("button", { name: "Start the assessment" }).click();
+  await page.getByLabel("Company name").fill("QA");
+  await page.getByLabel("Industry").fill("Services");
+  await page.getByRole("button", { name: /Continue/ }).click();
+  const rate = page.getByRole("combobox", { name: "Lead-to-customer conversion rate" });
+  await expect(rate).toHaveValue("");
+  await expect(rate).toHaveAccessibleDescription(/100 new inquiries.*10 customers = 10%/);
+  await expect(rate.getByRole("option", { name: "0% (none)" })).toHaveAttribute("value", "0");
+  await expect(rate.getByRole("option", { name: "100% (all)" })).toHaveAttribute("value", "100");
+  await page.getByLabel("New leads per month").fill("100");
+  await page.getByLabel("Average sale or contract value").fill("500");
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(page.getByRole("heading", { name: "Lead value" })).toBeVisible();
+  await rate.selectOption("25");
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.getByRole("button", { name: "Previous" }).click();
+  await expect(rate).toHaveValue("25");
+});
+
+test("zero percent is a valid choice and produces no modeled sales", async ({ page }) => {
+  await completeAudit(page, "0");
+  await expect(page.getByRole("heading", { name: /Revenue opportunity assessment/i })).toBeVisible();
+  await expect(page.getByText("$0–$0")).toBeVisible();
+  await expect(page.getByText(/Missed inquiries:.*0% conversion = \$0/)).toBeVisible();
+});
+
 test("audit catches impossible missed inquiry counts without generating a misleading report", async ({ page }) => {
   await page.goto("/revenue-loss-assessment");
   const cookieBanner = page.getByRole("heading", { name: /Cookie Preferences/i });
@@ -53,7 +85,7 @@ test("audit catches impossible missed inquiry counts without generating a mislea
   await page.getByRole("button", { name: /Continue/ }).click();
   await page.getByLabel("New leads per month").fill("5");
   await page.getByLabel("Average sale or contract value").fill("100");
-  await page.getByLabel("Lead-to-customer conversion rate").fill("10");
+  await page.getByLabel("Lead-to-customer conversion rate").selectOption("10");
   await page.getByRole("button", { name: /Continue/ }).click();
   await page.getByLabel(/Missed calls or inquiries per month/).fill("6");
   await page.getByLabel("Typical first response").selectOption("next-day");
