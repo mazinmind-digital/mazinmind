@@ -32,3 +32,14 @@ Use actual original artwork, real fulfillment provider SKUs and faithful product
 ## Launch gate
 
 Etsy account creation, identity/bank/fee verification, production-partner account authorization, and seller publishing are not yet complete. Do not represent the store as live. The current ChatGPT Etsy connector is buyer-oriented only; it cannot manage seller shops.
+
+## Exact existing website logo required for Etsy banner
+
+Use the **real production image assets**, not a generated substitute:
+
+- Navbar icon: `src/assets/mazinmind-logo.png` (the colorful circuit-brain robotic head).
+- Homepage hero wordmark: `src/assets/mazinmind-wordmark.png` (blue/green MAZINMIND with orange DIGITAL).
+
+The Etsy banner's upper-left logo lockup should use the original navbar robot head **and** the exact homepage wordmark. Keep the illustrated dark-fantasy dragon, moon, castle, dramatic lighting, product-category strip, and other typography as designed. Do not replace the actual logo with a stylized M or AI-invented symbol, and do not invent a new color scheme. Etsy banner output target: 3360 × 840 pixels. Preserve text legibility and safe padding for mobile cropping.
+
+**Operational status:** Source logo identified from the site's React imports; writing this specification does not change an Etsy seller account or indicate the banner is uploaded to Etsy. The seller-side upload must wait for an authorized Etsy seller UI/session.
