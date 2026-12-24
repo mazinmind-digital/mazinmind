@@ -44,3 +44,41 @@ test("external tenants cannot use the MazinMind CRM intake", async ({ page }) =>
   await expect(page.getByRole("tab", { name: "Request follow-up" })).toHaveCount(0);
   await expect(page.getByText(/James Corkery Electrician Chat/)).toBeVisible();
 });
+
+test("static receptionist entry files exist and serve the approved standalone modes", async ({ page }) => {
+  // Vite preview also serves SPA fallback responses, so verify the actual
+  // production files exist independently before testing their routes.
+  const { readFileSync } = await import("node:fs");
+  const shell = readFileSync("dist/index.html", "utf8");
+  for (const route of ["/ai-receptionist/", "/ai-receptionist-boston/", "/ai-receptionist-demo/"]) {
+    expect(readFileSync("dist" + route + "index.html", "utf8")).toBe(shell);
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+
+  const chatShell = readFileSync("dist/chat/index.html", "utf8");
+  expect(chatShell).toBe(shell.replace("</head>", '<meta data-rh="true" name="robots" content="noindex, nofollow">\n</head>'));
+  const visitor = await page.goto("/chat/?mode=visitor&site=mazinmind");
+  expect(visitor?.status()).toBe(200);
+  await expect(page.getByText("MazinMind Receptionist", { exact: true })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Ask a question" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("textbox", { name: "Chat message" }).fill("How does the AI receptionist work?");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText(/live website receptionist can accept/i)).toBeVisible();
+
+  const intake = await page.goto("/chat/?mode=intake&site=mazinmind");
+  expect(intake?.status()).toBe(200);
+  await expect(page.getByRole("tab", { name: "Request follow-up" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: "Send inquiry" })).toBeDisabled();
+
+  const install = await page.goto("/chat/?mode=install&site=james-corkery");
+  expect(install?.status()).toBe(200);
+  await expect(page.getByRole("tab", { name: "Install support" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: "Request follow-up" })).toHaveCount(0);
+
+  const external = await page.goto("/chat/?mode=intake&site=james-corkery");
+  expect(external?.status()).toBe(200);
+  await expect(page.getByText(/James Corkery Electrician Chat/)).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Request follow-up" })).toHaveCount(0);
+});
