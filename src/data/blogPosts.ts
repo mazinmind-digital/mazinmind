@@ -1,3 +1,4 @@
+import landslideMapping from "./ai-landslide-mapping-disaster-response.json";
 import outageRecovery from "./ai-power-outage-order-recovery.json";
 import emergencyTranslation from "./ai-translation-emergency-updates.json";
 import emergencyCommunications from "./ai-emergency-communications.json";
@@ -59,6 +60,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  landslideMapping,
   outageRecovery,
   emergencyTranslation,
   emergencyCommunications,
