@@ -5,7 +5,8 @@ const emergencyPost = JSON.parse(readFileSync(new URL("../src/data/ai-emergency-
 const translationPost = JSON.parse(readFileSync(new URL("../src/data/ai-translation-emergency-updates.json", import.meta.url), "utf8"));
 const outageRecoveryPost = JSON.parse(readFileSync(new URL("../src/data/ai-power-outage-order-recovery.json", import.meta.url), "utf8"));
 const landslideMappingPost = JSON.parse(readFileSync(new URL("../src/data/ai-landslide-mapping-disaster-response.json", import.meta.url), "utf8"));
-const staticPosts = [emergencyPost, translationPost, outageRecoveryPost, landslideMappingPost];
+const christmasWorkshopPost = JSON.parse(readFileSync(new URL("../src/data/santas-ai-workshop-christmas.json", import.meta.url), "utf8"));
+const staticPosts = [emergencyPost, translationPost, outageRecoveryPost, landslideMappingPost, christmasWorkshopPost];
 const base = "https://mazinmind.digital";
 
 const routes = [

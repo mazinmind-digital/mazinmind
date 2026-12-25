@@ -1,3 +1,4 @@
+import christmasWorkshop from "./santas-ai-workshop-christmas.json";
 import landslideMapping from "./ai-landslide-mapping-disaster-response.json";
 import outageRecovery from "./ai-power-outage-order-recovery.json";
 import emergencyTranslation from "./ai-translation-emergency-updates.json";
@@ -60,6 +61,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  christmasWorkshop,
   landslideMapping,
   outageRecovery,
   emergencyTranslation,
