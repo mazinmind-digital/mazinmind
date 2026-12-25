@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,7 @@ import {
   Tag,
 } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
+import seo from "@/data/blog-index-seo.json";
 
 type SortMode = "newest" | "oldest" | "title";
 
@@ -25,6 +26,11 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 const formatDate = (isoDate: string) => dateFormatter.format(new Date(isoDate));
 
 export default function Blog() {
+  useEffect(() => {
+    // Only discard the static blog index head once the SPA owns the route.
+    document.head.querySelectorAll("[data-static-blog-index]").forEach((tag) => tag.remove());
+  }, []);
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
   const [selectedTag, setSelectedTag] = useState("ALL");
@@ -163,35 +169,13 @@ export default function Blog() {
   return (
     <Layout>
       <Helmet>
-        <title>AI, SEO, and Automation Blog | Mazinmind.Digital</title>
-        <meta
-          name="description"
-          content="Explore Mazinmind.Digital blog insights on AI implementation, AI consulting, ROI optimization, overhead reduction, SEM strategy, SEO growth, and automation systems."
-        />
-        <meta
-          name="keywords"
-          content="AI implementation for business, AI consulting services, AI ROI, overhead reduction, SEM strategy, SEO automation, digital transformation blog"
-        />
-        <meta
-          property="og:title"
-          content="AI, SEO, and Automation Blog | Mazinmind.Digital"
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:description"
-          content="Discover the latest Mazinmind.Digital insights on AI automation, SEO, and growth strategy."
-        />
-        <meta property="og:url" content="https://mazinmind.digital/blog/" />
-        <meta property="og:site_name" content="Mazinmind.Digital" />
-        <meta property="og:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
-        <meta name="twitter:title" content="Mazinmind.Digital Blog" />
-        <meta
-          name="twitter:description"
-          content="Latest AI, SEO, and automation insights from Mazinmind.Digital."
-        />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
-        <link rel="canonical" href="https://mazinmind.digital/blog/" />
+        <title>{seo.title}</title>
+        <link rel="canonical" href={seo.canonical} />
+        {seo.meta.map(({ attribute, key, content }) =>
+          attribute === "property"
+            ? <meta key={key} property={key} content={content} />
+            : <meta key={key} name={key} content={content} />
+        )}
         <script type="application/ld+json">{JSON.stringify(blogSchema)}</script>
         <script type="application/ld+json">
           {JSON.stringify(itemListSchema)}

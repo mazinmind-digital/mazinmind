@@ -130,3 +130,36 @@ for (const post of staticPosts) {
       .replace(/<noscript>[\s\S]*?<\/noscript>/, ""),
     "utf8");
 }
+
+// Give the blog landing route its own HTTP-200 index. The fallback lists only
+// articles that this same build generated as real, directly accessible pages.
+// The SPA still renders the full, searchable archive once JavaScript loads.
+const blogSeo = JSON.parse(readFileSync(new URL("../src/data/blog-index-seo.json", import.meta.url), "utf8"));
+const blogMarker = 'data-static-blog-index="true"';
+if (!/<title>[^<]*<\/title>/.test(html)) throw new Error("Missing Vite title");
+const blogHead = [
+  '<link ' + blogMarker + ' rel="canonical" href="' + escapeHtml(blogSeo.canonical) + '">',
+  ...blogSeo.meta.map(({attribute, key, content}) => {
+    if (!["name", "property"].includes(attribute)) throw new Error("Unexpected blog meta attribute");
+    return '<meta ' + blogMarker + ' ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(content) + '">';
+  }),
+].join("\n");
+const recentArticles = [...staticPosts].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+const blogFallback = [
+  '<main class="container max-w-3xl mx-auto px-5 py-12">',
+  '<h1 class="text-4xl font-bold my-5">MazinMind Blog</h1>',
+  '<p class="my-4">' + escapeHtml(blogSeo.meta.find(({key}) => key === "description").content) + '</p>',
+  '<h2 class="text-2xl font-semibold my-5">Recent articles</h2>',
+  '<ul class="space-y-6">',
+  ...recentArticles.map((post) => '<li><article><h3 class="text-xl font-semibold"><a class="text-primary underline" href="' +
+    escapeHtml(post.canonicalPath) + '">' + escapeHtml(post.title) + '</a></h3><p class="my-2">' + escapeHtml(post.excerpt) + '</p></article></li>'),
+  '</ul><p class="my-4">Enable JavaScript for the full searchable archive.</p>',
+  '<a class="text-primary underline" href="/">MazinMind Digital home</a></main>',
+].join("\n");
+mkdirSync("dist/blog", { recursive: true });
+writeFileSync("dist/blog/index.html",
+  html.replace(/<title>[^<]*<\/title>/, () => '<title ' + blogMarker + '>' + escapeHtml(blogSeo.title) + '</title>')
+    .replace("</head>", () => blogHead + "\n</head>")
+    .replace('<div id="root"></div>', () => '<div id="root">' + blogFallback + '</div>')
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, ""),
+  "utf8");
