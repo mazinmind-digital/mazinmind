@@ -1,8 +1,12 @@
 import { expect, test } from "@playwright/test";
-import seo from "../src/data/blog-index-seo.json";
 
 test("blog landing has a static entry and searchable archive", async ({ page, request }) => {
   const { readFileSync } = await import("node:fs");
+  const seo = JSON.parse(readFileSync("src/data/blog-index-seo.json", "utf8")) as {
+    title: string;
+    canonical: string;
+    meta: { attribute: "name" | "property"; key: string; content: string }[];
+  };
   const staticIndex = readFileSync("dist/blog/index.html", "utf8");
   const response = await request.get("/blog/");
   expect(response.status()).toBe(200);
