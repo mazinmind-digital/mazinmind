@@ -9,6 +9,21 @@ type Props = {
   onClick?: () => void;
 };
 
+const ALLOWED_HOSTS: string[] = []; // ACTION REQUIRED: Add your allowed hosts before merging
+
+function isSafeExternalUrl(url: string, allowedHosts: string[]): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(String(url).replace(/[\t\n\r]/g, ""));
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    return allowedHosts.some(function (h) {
+      return parsed.hostname === h || parsed.hostname.endsWith("." + h);
+    });
+  } catch (e) {
+    return false;
+  }
+}
+
 export function ScheduleButton({
   className,
   children,
@@ -27,7 +42,9 @@ export function ScheduleButton({
     if (url?.startsWith("/")) {
       window.location.assign(url);
     } else if (url) {
-      window.open(url, "_blank", "noopener,noreferrer");
+      if (isSafeExternalUrl(url, ALLOWED_HOSTS)) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
     } else {
       window.location.assign("/contact?interest=consultation");
     }
