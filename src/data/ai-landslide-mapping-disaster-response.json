@@ -1,0 +1,80 @@
+{
+  "slug": "ai-landslide-mapping-disaster-response",
+  "title": "How AI Landslide Mapping Can Support Disaster Response",
+  "seoTitle": "AI Landslide Mapping for Disaster Response",
+  "excerpt": "Learn how AI-assisted satellite maps can flag potential landslide damage, improve hazard awareness and support expert review after disasters.",
+  "category": "Emergency Management",
+  "tags": [
+    "AI Landslide Mapping",
+    "Disaster Response",
+    "Geospatial AI",
+    "Satellite Imagery",
+    "Risk Communication",
+    "Human Review"
+  ],
+  "author": "MazinMind Editorial",
+  "publishedAt": "2026-12-25T08:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "image": "/images/blog/ai-landslide-mapping-disaster-response-graffiti.webp",
+  "imageAlt": "Neon graffiti editorial illustration of a mountain contour map, a satellite observation frame and a human-review checkmark, with the MazinMind robot logo.",
+  "imageCaption": "Original editorial illustration. This is a conceptual map, not imagery or a map of the San Gabán incident.",
+  "canonicalPath": "/blog/ai-landslide-mapping-disaster-response/",
+  "content": {
+    "intro": [
+      "A landslide can change the landscape faster than a map can be updated. Roads may be blocked, communications disrupted and familiar landmarks buried. A map that was accurate yesterday may be unreliable today.",
+      "On December 22, Peru’s Defensoría del Pueblo described an emergency following intense rain and a destructive landslide near Chacaneque in San Gabán, Puno. It reported coordinating with authorities to support rescue and assistance. Source: https://www.defensoria.gob.pe/defensoria-del-pueblo-articula-acciones-para-atender-emergencia-por-huaico-en-san-gaban/. Reuters reported on December 24 that the landslide blocked an important highway, underscoring the scale of the emergency. Source: https://www.reuters.com/business/environment/death-toll-landslide-southern-peru-climbs-64-2026-12-24/. Our thoughts are with the affected families.",
+      "How could artificial intelligence help in a situation like this? The answer begins with geospatial evidence, not a chatbot making decisions for rescuers. The following describes existing mapping capabilities and a proposed review workflow. We have not verified that these AI systems were used in San Gabán."
+    ],
+    "sections": [
+      {
+        "heading": "1. Distinguish landslide hazard from observed damage",
+        "paragraphs": [
+          "A hazard map describes where terrain conditions may favor a landslide. An observed-damage map identifies evidence of changes that have already occurred. They answer different questions and should not be combined into a single reassuring color on a screen.",
+          "NASA’s Landslide Hazard Assessment for Situational Awareness (LHASA) model uses machine learning with satellite-derived rainfall, soil moisture and other terrain information to estimate areas of potential landslide hazard. NASA and the Pacific Disaster Center have integrated LHASA into the DisasterAWARE platform. Source: https://www.nasa.gov/earth/nasa-pacific-disaster-center-increase-landslide-hazard-awareness/.",
+          "That is a real example of AI-assisted situational awareness. A regional hazard estimate is not a prediction of exactly when a particular slope will fail. It cannot certify a road or building as safe."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "2. Use satellite observations to flag changes worth checking",
+        "paragraphs": [
+          "Comparing suitable imagery taken before and after an event can help analysts distinguish previously visible roads and buildings from new terrain changes. Computer vision can suggest candidate landslide features in large areas of imagery; the suggested features should be inspected by trained mapping specialists.",
+          "The US Geological Survey describes advances and limitations of deep learning for mapping landslide inventories, including challenges in combining different data and transferring models between regions. Source: https://www.usgs.gov/publications/harnessing-geospatial-artificial-intelligence-and-deep-learning-landslide-inventory.",
+          "Clouds, steep terrain, shadows, differences in viewing angle and incomplete observations can all make an image misleading. A model may miss a small landslide or incorrectly mark a harmless change. Unclear areas should remain marked as unknown."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "3. Put uncertain evidence in a human review queue",
+        "paragraphs": [
+          "Imagine a fictional municipal mapping team receiving several new imagery tiles and road-status reports after a storm. A model highlights possible terrain changes; analysts compare those candidates with available imagery and verified reports before a map is updated. This is a proposed workflow, not an account of the response in Peru.",
+          "An evidence record can help prevent a machine-generated label from being mistaken for a verified fact."
+        ],
+        "bullets": [
+          "Observation: source, acquisition date and the area covered.",
+          "Candidate finding: possible change, with confidence and known limitations.",
+          "Review: reference to supporting or contradictory evidence and the reviewing specialist.",
+          "Status: unreviewed, uncertain, or verified by the responsible authority; record the date of each change."
+        ]
+      },
+      {
+        "heading": "4. Keep the map honest when information is missing",
+        "paragraphs": [
+          "UNOSAT’s emergency mapping service uses satellite observations and expert analysts to support humanitarian responses, including after landslides. Source: https://unitar.org/-unosat-emergency-mapping-services-20-year-journey-pioneering-global-impact. UNITAR has also documented the use of AI alongside analyst-created flood maps. Source: https://unitar.org/about/news-stories/news/fusing-ai-satellite-image-analysis-inform-rapid-response-floods. Flood mapping is a different task; the example illustrates a review-centered approach, not a proven landslide model.",
+          "An AI assistant can organize source references or draft a plain-language description of verified information. It must not invent field observations, infer identities from imagery, publish personal information about those affected, or claim that responders have confirmed an unverified record.",
+          "A public map should clearly distinguish model estimates, verified observations and information gaps. Public updates and decisions on access, evacuation, rescue or reopening belong to the responsible local authorities; follow their official instructions rather than using AI output as travel or safety guidance."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "5. Evaluate the workflow before the next emergency",
+        "paragraphs": [
+          "Organizations can rehearse a mapping review workflow using open historical or synthetic data. Keep the original evidence unchanged, review false positives and missed features, and test whether staff can continue working without the AI service. Limit access to sensitive reports.",
+          "Useful measures include the proportion of proposed features that specialists confirm, how many verified features the model missed, the time between observation and review, and the share of records with a traceable source. These measures describe workflow quality; they are not proof that an AI system saved lives or prevented losses."
+        ],
+        "bullets": []
+      }
+    ],
+    "conclusion": "The most useful AI map is not necessarily the fastest or most colorful one. It is the one that tells people what is known, what is uncertain and who verified it. For a related look at keeping public messages consistent across channels, read https://mazinmind.digital/blog/ai-translation-emergency-updates/."
+  }
+}
