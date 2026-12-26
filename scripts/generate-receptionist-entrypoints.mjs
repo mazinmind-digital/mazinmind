@@ -41,3 +41,6 @@ writeFileSync(
   shell.replace("</head>", '<meta data-rh="true" name="robots" content="noindex, nofollow">\n</head>'),
   "utf8",
 );
+
+// The remaining public SPA pages also need real GitHub Pages entrypoints.
+await import("./generate-public-entrypoints.mjs");
