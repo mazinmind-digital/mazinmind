@@ -51,7 +51,9 @@ test("static receptionist entry files exist and serve the approved standalone mo
   const { readFileSync } = await import("node:fs");
   const shell = readFileSync("dist/index.html", "utf8");
   for (const route of ["/ai-receptionist/", "/ai-receptionist-boston/", "/ai-receptionist-demo/"]) {
-    expect(readFileSync("dist" + route + "index.html", "utf8")).toBe(shell);
+    if (route !== "/ai-receptionist-boston/") {
+      expect(readFileSync("dist" + route + "index.html", "utf8")).toBe(shell);
+    }
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -81,6 +83,86 @@ test("static receptionist entry files exist and serve the approved standalone mo
   expect(external?.status()).toBe(200);
   await expect(page.getByText(/James Corkery Electrician Chat/)).toBeVisible();
   await expect(page.getByRole("tab", { name: "Request follow-up" })).toHaveCount(0);
+});
+
+test("Boston receptionist metadata agrees in static and rendered pages", async ({ page, request }) => {
+  const { readFileSync } = await import("node:fs");
+  const seo = JSON.parse(readFileSync("src/data/ai-receptionist-boston-seo.json", "utf8")) as {
+    title: string;
+    canonical: string;
+    meta: { attribute: "name" | "property"; key: string; content: string }[];
+  };
+  // Parse the response in an inert document; scripts are never executed.
+  // Only active direct head children count, including duplicate detection.
+  const parseHead = (html: string) => page.evaluate(({ html, meta }) => {
+    const head = new DOMParser().parseFromString(html, "text/html").head;
+    const active = Array.from(head.children);
+    const marker = "data-static-receptionist-seo";
+    const tags = (matches: (tag: Element) => boolean, attribute?: string) => active
+      .filter(matches)
+      .map((tag) => ({
+        value: attribute ? tag.getAttribute(attribute) : tag.textContent,
+        marker: tag.getAttribute(marker),
+      }));
+    return {
+      title: tags((tag) => tag.localName === "title"),
+      canonical: tags((tag) => tag.localName === "link" && tag.getAttribute("rel") === "canonical", "href"),
+      meta: meta.map(({ attribute, key }) =>
+        tags((tag) => tag.localName === "meta" && tag.getAttribute(attribute) === key, "content")),
+    };
+  }, { html, meta: seo.meta });
+
+  const expected = {
+    title: [{ value: seo.title, marker: "true" }],
+    canonical: [{ value: seo.canonical, marker: "true" }],
+    meta: seo.meta.map(({ content }) => [{ value: content, marker: "true" }]),
+  };
+  const response = await request.get("/ai-receptionist-boston/");
+  expect(response.status()).toBe(200);
+  const raw = await response.text();
+  expect(raw).toBe(readFileSync("dist/ai-receptionist-boston/index.html", "utf8"));
+  expect(await parseHead(raw)).toEqual(expected);
+
+  // Regression: matching strings in a comment/body cannot satisfy the
+  // crawler check, and a duplicate or unmarked title cannot pass either.
+  const sample = '<title data-static-receptionist-seo="true">Sample</title>'
+    + '<link data-static-receptionist-seo="true" rel="canonical" href="https://example.test/">'
+    + '<meta data-static-receptionist-seo="true" name="description" content="Sample">';
+  const commentOnly = await parseHead("<html><head><!--" + sample + "--></head><body></body></html>");
+  const bodyOnly = await parseHead("<html><head></head><body>" + sample + "</body></html>");
+  const duplicate = await parseHead(raw.replace("</head>", "<title>Duplicate</title></head>"));
+  const empty = { title: [], canonical: [], meta: seo.meta.map(() => []) };
+  expect(commentOnly).toEqual(empty);
+  expect(bodyOnly).toEqual(empty);
+  expect(duplicate.title).toHaveLength(2);
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("<loc>" + seo.canonical + "</loc>");
+  const image = seo.meta.find(({ key }) => key === "og:image");
+  expect(image).toBeDefined();
+  expect((await request.get(new URL(image!.content).pathname)).ok()).toBe(true);
+
+  await page.goto("/ai-receptionist-boston/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page).toHaveTitle(seo.title);
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page.locator("head [data-static-receptionist-seo]")).toHaveCount(0);
+  const canonical = page.locator('head link[rel="canonical"]');
+  await expect(canonical).toHaveCount(1);
+  await expect(canonical).toHaveAttribute("href", seo.canonical);
+  for (const { attribute, key, content } of seo.meta) {
+    const meta = page.locator('head meta[' + attribute + '="' + key + '"]');
+    await expect(meta).toHaveCount(1);
+    await expect(meta).toHaveAttribute("content", content);
+  }
+
+  // A client-side navigation cannot retain the Boston SEO tags.
+  const decline = page.getByRole("button", { name: /Decline Optional/i });
+  if (await decline.isVisible()) await decline.click();
+  await page.getByRole("link", { name: "Explore the Demo" }).click();
+  await expect(page).toHaveTitle("AI Receptionist Demo | MazinMind Digital");
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(canonical).not.toHaveAttribute("href", seo.canonical);
 });
 
 test("receptionist wraps quick actions and long messages without horizontal scrolling", async ({ page }) => {

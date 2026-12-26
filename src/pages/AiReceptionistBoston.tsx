@@ -1,5 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
+import seo from "@/data/ai-receptionist-boston-seo.json";
 import { ArrowRight, CheckCircle2, Clock3, Headphones, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import ScheduleButton from "@/components/ui/ScheduleButton";
@@ -24,25 +25,13 @@ export default function AiReceptionistBoston() {
   return (
     <Layout>
       <Helmet>
-        <title>AI Receptionist Boston | Missed-Call Recovery for Service Businesses | MazinMind Digital</title>
-        <meta
-          name="description"
-          content="AI-assisted receptionist workflow design for Boston service businesses. Plan missed-call recovery, after-hours inquiry capture, lead qualification, and human handoff."
-        />
-        <meta
-          name="keywords"
-          content="AI receptionist Boston, missed call workflow design, service business automation, after-hours inquiry intake, human handoff, contractor lead capture"
-        />
-        <link rel="canonical" href="https://mazinmind.digital/ai-receptionist-boston" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="AI Receptionist Boston | Missed-Call Recovery for Service Businesses" />
-        <meta property="og:description" content="Design safer inquiry intake and missed-call recovery for Boston service businesses, with clear qualification and human escalation." />
-        <meta property="og:url" content="https://mazinmind.digital/ai-receptionist-boston" />
-        <meta property="og:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Receptionist Boston | Missed-Call Recovery for Service Businesses" />
-        <meta name="twitter:description" content="Plan after-hours inquiry intake, qualification, and human escalation for Greater Boston service businesses." />
-        <meta name="twitter:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
+        <title>{seo.title}</title>
+        <link rel="canonical" href={seo.canonical} />
+        {seo.meta.map(({ attribute, key, content }) =>
+          attribute === "property"
+            ? <meta key={key} property={key} content={content} />
+            : <meta key={key} name={key} content={content} />
+        )}
       </Helmet>
 
       <div className="mx-auto max-w-6xl px-4 py-20">
