@@ -92,18 +92,50 @@ test("Boston receptionist metadata agrees in static and rendered pages", async (
     canonical: string;
     meta: { attribute: "name" | "property"; key: string; content: string }[];
   };
-  const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  const marker = 'data-static-receptionist-seo="true"';
+  // Parse the response in an inert document; scripts are never executed.
+  // Only active direct head children count, including duplicate detection.
+  const parseHead = (html: string) => page.evaluate(({ html, meta }) => {
+    const head = new DOMParser().parseFromString(html, "text/html").head;
+    const active = Array.from(head.children);
+    const marker = "data-static-receptionist-seo";
+    const tags = (matches: (tag: Element) => boolean, attribute?: string) => active
+      .filter(matches)
+      .map((tag) => ({
+        value: attribute ? tag.getAttribute(attribute) : tag.textContent,
+        marker: tag.getAttribute(marker),
+      }));
+    return {
+      title: tags((tag) => tag.localName === "title"),
+      canonical: tags((tag) => tag.localName === "link" && tag.getAttribute("rel") === "canonical", "href"),
+      meta: meta.map(({ attribute, key }) =>
+        tags((tag) => tag.localName === "meta" && tag.getAttribute(attribute) === key, "content")),
+    };
+  }, { html, meta: seo.meta });
+
+  const expected = {
+    title: [{ value: seo.title, marker: "true" }],
+    canonical: [{ value: seo.canonical, marker: "true" }],
+    meta: seo.meta.map(({ content }) => [{ value: content, marker: "true" }]),
+  };
   const response = await request.get("/ai-receptionist-boston/");
   expect(response.status()).toBe(200);
   const raw = await response.text();
-  expect(raw).toContain('<title ' + marker + '>' + escapeHtml(seo.title) + '</title>');
-  expect(raw).toContain('<link ' + marker + ' rel="canonical" href="' + seo.canonical + '">');
-  for (const { attribute, key, content } of seo.meta) {
-    expect(raw).toContain('<meta ' + marker + ' ' + attribute + '="' + key + '" content="' + escapeHtml(content) + '">');
-  }
-  expect(raw).not.toContain('<title>MazinMind Digital | AI Automation & Consulting</title>');
+  expect(raw).toBe(readFileSync("dist/ai-receptionist-boston/index.html", "utf8"));
+  expect(await parseHead(raw)).toEqual(expected);
+
+  // Regression: matching strings in a comment/body cannot satisfy the
+  // crawler check, and a duplicate or unmarked title cannot pass either.
+  const sample = '<title data-static-receptionist-seo="true">Sample</title>'
+    + '<link data-static-receptionist-seo="true" rel="canonical" href="https://example.test/">'
+    + '<meta data-static-receptionist-seo="true" name="description" content="Sample">';
+  const commentOnly = await parseHead("<html><head><!--" + sample + "--></head><body></body></html>");
+  const bodyOnly = await parseHead("<html><head></head><body>" + sample + "</body></html>");
+  const duplicate = await parseHead(raw.replace("</head>", "<title>Duplicate</title></head>"));
+  const empty = { title: [], canonical: [], meta: seo.meta.map(() => []) };
+  expect(commentOnly).toEqual(empty);
+  expect(bodyOnly).toEqual(empty);
+  expect(duplicate.title).toHaveLength(2);
+
   const sitemap = await request.get("/sitemap.xml");
   expect(await sitemap.text()).toContain("<loc>" + seo.canonical + "</loc>");
   const image = seo.meta.find(({ key }) => key === "og:image");

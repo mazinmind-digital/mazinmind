@@ -4,6 +4,9 @@ const shell = readFileSync("dist/index.html", "utf8");
 if (!shell.includes("</head>") || !/<title>[^<]*<\/title>/.test(shell)) {
   throw new Error("Unexpected Vite HTML shell");
 }
+// Like the static blog archive metadata, this is shared JSON intentionally:
+// both Vite/TypeScript and the plain Node 20-compatible postbuild use it
+// directly, with no TypeScript loader, duplicate copy, or extra dependency.
 const bostonSeo = JSON.parse(readFileSync(new URL("../src/data/ai-receptionist-boston-seo.json", import.meta.url), "utf8"));
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
