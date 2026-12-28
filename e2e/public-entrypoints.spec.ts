@@ -156,7 +156,9 @@ test("lead follow-up metadata and audit links agree with the public route", asyn
   const canonical = page.locator('head link[rel="canonical"]');
   await expect(canonical).toHaveCount(1);
   await expect(canonical).toHaveAttribute("href", seo.canonical);
-  await expect.poll(() => page.locator('head script[type="application/ld+json"]').evaluateAll((scripts) =>
+  // React may render JSON-LD in the body; test the actual structured data,
+  // independently of placement, while still requiring exactly one breadcrumb.
+  await expect.poll(() => page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
     scripts.map((script) => JSON.parse(script.textContent || "{}"))
       .filter((schema) => schema["@type"] === "BreadcrumbList")
       .map((schema) => schema.itemListElement[schema.itemListElement.length - 1]?.item)
