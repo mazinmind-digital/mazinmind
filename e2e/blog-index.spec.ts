@@ -38,3 +38,34 @@ test("blog landing has a static entry and searchable archive", async ({ page, re
   await expect(page.locator("head [data-static-blog-index]")).toHaveCount(0);
   await expect(page.locator('head link[rel="canonical"]')).not.toHaveAttribute("href", seo.canonical);
 });
+
+test("new flood article uses its canonical URL and exposes questions as content", async ({ page, request }) => {
+  const path = "/blog/ai-flood-monitoring-data-quality/";
+  const canonical = "https://mazinmind.digital" + path;
+  const response = await request.get(path);
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain("Can AI flood monitoring replace official warnings?");
+  expect(html).toContain("What happens when a flood sensor goes offline?");
+  expect(html).toContain('rel="canonical" href="' + canonical + '"');
+  await page.goto("/blog/");
+  const archiveScripts = page.locator('head script[type="application/ld+json"][data-blog-archive-schema]');
+  await expect(archiveScripts).toHaveCount(3);
+  const schemas = await archiveScripts.allTextContents();
+  const parsed = schemas.map((s) => JSON.parse(s));
+  const item = parsed.find((s) => s["@type"] === "ItemList").itemListElement.find((i: { name: string }) => i.name === "AI Flood Monitoring: When the Sensor Goes Silent");
+  expect(item.url).toBe(canonical);
+  const posting = parsed.find((s) => s["@graph"])["@graph"].find((i: { headline: string }) => i.headline === item.name);
+  expect(posting.url).toBe(canonical);
+  expect(posting.mainEntityOfPage).toBe(canonical);
+  const decline = page.getByRole("button", { name: /Decline Optional/i });
+  if (await decline.isVisible()) await decline.click();
+  const article = page.getByRole("heading", { name: item.name }).getByRole("link");
+  await expect(article).toHaveAttribute("href", path);
+  await article.click();
+  await expect(page).toHaveURL(new RegExp(path + "$"));
+  await expect(archiveScripts).toHaveCount(0);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+  await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
+  await expect(page.getByText(/Can AI flood monitoring replace official warnings\?/)).toBeVisible();
+});

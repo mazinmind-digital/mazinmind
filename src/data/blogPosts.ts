@@ -1,3 +1,4 @@
+import floodMonitoring from "./ai-flood-monitoring-data-quality.json";
 import avengersDoomsday from "./avengers-doomsday-ai-superpowers.json";
 import christmasWorkshop from "./santas-ai-workshop-christmas.json";
 import landslideMapping from "./ai-landslide-mapping-disaster-response.json";
@@ -62,6 +63,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  floodMonitoring,
   avengersDoomsday,
   christmasWorkshop,
   landslideMapping,
