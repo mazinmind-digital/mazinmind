@@ -1,14 +1,15 @@
 import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
-import ScheduleButton from "@/components/ui/ScheduleButton";
+import { trackEvent } from "@/lib/analytics";
+import seo from "@/data/lead-follow-up-seo.json";
 import { ArrowRight, CheckCircle2, MessageSquareText, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const steps = [
-  "Receive inquiries from web forms, emails, calls, and chat",
-  "Immediately respond with a personalized message or qualification",
-  "Keep conversations moving with timed follow-ups and reminders",
-  "Hand off qualified leads to the right person or next step",
+  "Capture inquiries through approved, connected channels",
+  "Send approved acknowledgments or create callback tasks",
+  "Follow up where permission allows, with opt-out handling",
+  "Assign a human owner for next steps and exceptions",
 ];
 
 const problems = [
@@ -19,28 +20,15 @@ const problems = [
 
 export default function LeadFollowUpAutomation() {
   return (
-    <Layout>
+    <Layout breadcrumbCanonical={seo.canonical}>
       <Helmet>
-        <title>Lead Follow-Up Automation | MazinMind Digital</title>
-        <meta
-          name="description"
-          content="Automate lead responses, reminder texts, and follow-up sequences so more prospects move forward without manual effort."
-        />
-        <meta
-          name="keywords"
-          content="lead follow-up automation, missed leads automation, AI follow-up system, CRM follow-up automation, sales follow-up automation"
-        />
-        <link rel="canonical" href="https://mazinmind.digital/lead-follow-up-automation" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Lead Follow-Up Automation | MazinMind Digital" />
-        <meta property="og:description" content="Design consent-aware lead follow-up systems that help businesses respond faster, organize CRM activity, and reduce manual chasing." />
-        <meta property="og:url" content="https://mazinmind.digital/lead-follow-up-automation" />
-        <meta property="og:site_name" content="MazinMind Digital" />
-        <meta property="og:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Lead Follow-Up Automation | MazinMind Digital" />
-        <meta name="twitter:description" content="Design consent-aware lead follow-up systems that help businesses respond faster, organize CRM activity, and reduce manual chasing." />
-        <meta name="twitter:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
+        <title>{seo.title}</title>
+        <link rel="canonical" href={seo.canonical} />
+        {seo.meta.map(({ attribute, key, content }) =>
+          attribute === "property"
+            ? <meta key={key} property={key} content={content} />
+            : <meta key={key} name={key} content={content} />
+        )}
       </Helmet>
 
       <div className="mx-auto max-w-6xl px-4 py-20">
@@ -50,18 +38,19 @@ export default function LeadFollowUpAutomation() {
               Lead follow-up automation
             </p>
             <h1 className="text-4xl font-display font-bold tracking-wider md:text-6xl">
-              Convert More Leads by Responding Before They Go Cold.
+              Build a Better Lead Follow-Up Workflow.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Follow up with leads automatically so opportunities don't disappear because your team was busy. Instant responses, consistent reminders, and smooth handoffs keep prospects moving.
+              MazinMind designs lead follow-up workflows for small businesses. Start by estimating where slow replies and missed handoffs might cost opportunities. Live CRM, email, SMS and phone integrations require configuration and testing; response times and conversions vary.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <ScheduleButton
-                analyticsEvent="landing_page_cta_click"
+              <Link
+                to="/revenue-loss-assessment/"
+                onClick={() => trackEvent("landing_page_cta_click", { cta_text: "Free Revenue Leak Audit" })}
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
               >
-                Request a Free AI Audit
-              </ScheduleButton>
+                Free Revenue Leak Audit
+              </Link>
               <Link
                 to="/contact"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-primary/40 px-8 text-base font-bold text-primary"
@@ -78,7 +67,7 @@ export default function LeadFollowUpAutomation() {
               </div>
               <div>
                 <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">Flow</p>
-                <h2 className="text-2xl font-display font-bold">Lead response engine</h2>
+                <h2 className="text-2xl font-display font-bold">Lead response workflow</h2>
               </div>
             </div>
             <ul className="space-y-4">
@@ -116,14 +105,14 @@ export default function LeadFollowUpAutomation() {
               <Workflow className="mb-4 h-8 w-8 text-primary" />
               <h3 className="text-2xl font-display font-bold">Automation built around your sales cycle</h3>
               <p className="mt-3 text-muted-foreground">
-                We map each step between inquiry, qualification, and appointment so the process feels fast and consistent for every lead.
+                We map inquiry, qualification, callback ownership and appointment requests so your team can monitor handoffs and review exceptions.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-background/60 p-6">
               <CheckCircle2 className="mb-4 h-8 w-8 text-primary" />
-              <h3 className="text-2xl font-display font-bold">High-value follow-up without extra labor</h3>
+              <h3 className="text-2xl font-display font-bold">Reduce repetitive follow-up work</h3>
               <p className="mt-3 text-muted-foreground">
-                Messages, task reminders, and scheduling prompts happen automatically so your team stays focused on the conversation that matters.
+                With tested integrations and appropriate consent, approved reminders and scheduling prompts can reduce manual work. Your team reviews sensitive or uncertain requests.
               </p>
             </div>
           </div>
@@ -131,18 +120,19 @@ export default function LeadFollowUpAutomation() {
 
         <section className="mt-16 text-center">
           <h2 className="text-3xl font-display font-bold tracking-wider md:text-5xl">
-            Stop Losing Leads to Slow Follow-Up
+            Find Where Slow Follow-Up May Cost You
           </h2>
           <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
-            Automation handles the repetitive work of staying in touch. Your team focuses on closing.
+            The free audit estimates potential revenue leakage using your inputs. It is a starting point for discussion, not a guarantee of recovered revenue.
           </p>
           <div className="mt-8 flex justify-center">
-            <ScheduleButton
-              analyticsEvent="request_audit"
+            <Link
+              to="/revenue-loss-assessment/"
+              onClick={() => trackEvent("request_audit", { cta_text: "Free Revenue Leak Audit" })}
               className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
             >
-              Request a Free AI Audit <ArrowRight className="h-4 w-4" />
-            </ScheduleButton>
+              Free Revenue Leak Audit <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
         </section>
       </div>

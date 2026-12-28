@@ -4,8 +4,8 @@ import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:f
 // Only known, public application routes currently advertised in the sitemap.
 // GitHub Pages' SPA fallback responds 404 even when React renders the route.
 // Materialize directory index files, just as the receptionist generator does.
-// Preserve React route content and client-side Helmet metadata; this is an
-// HTTP entrypoint repair, not a prerender or route-specific static SEO change.
+// Preserve React route content and client-side Helmet metadata. Only the
+// lead follow-up route has specialized static metadata in this generator.
 const routes = [
   "home-services-automation",
   "ai-automation-contractors",
@@ -43,7 +43,26 @@ const shell = readFileSync("dist/index.html", "utf8");
 if (!shell.includes('<div id="root"></div>') || !shell.includes("</head>")) {
   throw new Error("Unexpected Vite HTML shell");
 }
+// Shared JSON keeps the crawler metadata and Helmet in agreement.
+const leadSeo = JSON.parse(readFileSync(new URL("../src/data/lead-follow-up-seo.json", import.meta.url), "utf8"));
+const marker = 'data-static-lead-follow-up-seo="true"';
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[char]);
+if (!/<title>[^<]*<\/title>/.test(shell)) throw new Error("Missing Vite title");
+const leadHead = [
+  '<link ' + marker + ' rel="canonical" href="' + escapeHtml(leadSeo.canonical) + '">',
+  ...leadSeo.meta.map(({ attribute, key, content }) => {
+    if (!["name", "property"].includes(attribute)) throw new Error("Unexpected lead meta attribute");
+    return '<meta ' + marker + ' ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(content) + '">';
+  }),
+].join("\n");
+const leadShell = shell
+  .replace(/<title>[^<]*<\/title>/, () => '<title ' + marker + '>' + escapeHtml(leadSeo.title) + '</title>')
+  .replace("</head>", () => leadHead + "\n</head>");
+
 for (const route of routes) {
+  const entry = route === "lead-follow-up-automation" ? leadShell : shell;
   const directory = `dist/${route}`;
   const path = `${directory}/index.html`;
   mkdirSync(directory, { recursive: true });
@@ -54,12 +73,12 @@ for (const route of routes) {
   // is harmless; a different destination remains a hard conflict.
   const temporary = `${directory}/.entrypoint-${randomUUID()}.tmp`;
   try {
-    writeFileSync(temporary, shell, { encoding: "utf8", flag: "wx" });
+    writeFileSync(temporary, entry, { encoding: "utf8", flag: "wx" });
     try {
       linkSync(temporary, path);
     } catch (error) {
       if (error.code !== "EEXIST") throw error;
-      if (readFileSync(path, "utf8") !== shell) {
+      if (readFileSync(path, "utf8") !== entry) {
         throw new Error(`Conflicting generated public entrypoint: ${route}`);
       }
     }
