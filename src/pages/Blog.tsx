@@ -25,10 +25,78 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 
 const formatDate = (isoDate: string) => dateFormatter.format(new Date(isoDate));
 
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Mazinmind.Digital Blog",
+  description:
+    "Insights on AI consulting, automation, SEO, and digital transformation from the Mazinmind.Digital team.",
+  url: "https://mazinmind.digital/blog/",
+  inLanguage: "en-US",
+  publisher: {
+    "@type": "Organization",
+    name: "Mazinmind.Digital",
+    url: "https://mazinmind.digital",
+  },
+};
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: blogPosts
+    .slice()
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+    )
+    .map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
+      name: post.title,
+    })),
+};
+
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@graph": blogPosts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: {
+      "@type": "Organization",
+      name: post.author,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Mazinmind.Digital",
+      url: "https://mazinmind.digital",
+    },
+    mainEntityOfPage: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
+    url: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
+    keywords: post.tags.join(", "),
+    articleSection: post.category,
+    inLanguage: "en-US",
+  })),
+};
+
 export default function Blog() {
   useEffect(() => {
     // Only discard the static blog index head once the SPA owns the route.
     document.head.querySelectorAll("[data-static-blog-index]").forEach((tag) => tag.remove());
+    // Keep the archive's JSON-LD in the rendered head; the React 19 Helmet
+    // adapter does not reliably hoist non-executable inline scripts.
+    const structuredData = [blogSchema, itemListSchema, blogPostingSchema].map((schema) => {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.dataset.blogArchiveSchema = "true";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+      return script;
+    });
+    return () => structuredData.forEach((script) => script.remove());
   }, []);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -109,63 +177,6 @@ export default function Blog() {
     return Array.from(buckets.entries());
   }, []);
 
-  const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: "Mazinmind.Digital Blog",
-    description:
-      "Insights on AI consulting, automation, SEO, and digital transformation from the Mazinmind.Digital team.",
-    url: "https://mazinmind.digital/blog/",
-    inLanguage: "en-US",
-    publisher: {
-      "@type": "Organization",
-      name: "Mazinmind.Digital",
-      url: "https://mazinmind.digital",
-    },
-  };
-
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: blogPosts
-      .slice()
-      .sort(
-        (a, b) =>
-          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-      )
-      .map((post, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        url: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
-        name: post.title,
-      })),
-  };
-
-  const blogPostingSchema = {
-    "@context": "https://schema.org",
-    "@graph": blogPosts.map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.excerpt,
-      datePublished: post.publishedAt,
-      dateModified: post.publishedAt,
-      author: {
-        "@type": "Organization",
-        name: post.author,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Mazinmind.Digital",
-        url: "https://mazinmind.digital",
-      },
-      mainEntityOfPage: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
-      url: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
-      keywords: post.tags.join(", "),
-      articleSection: post.category,
-      inLanguage: "en-US",
-    })),
-  };
-
   return (
     <Layout>
       <Helmet>
@@ -176,13 +187,6 @@ export default function Blog() {
             ? <meta key={key} property={key} content={content} />
             : <meta key={key} name={key} content={content} />
         )}
-        <script type="application/ld+json">{JSON.stringify(blogSchema)}</script>
-        <script type="application/ld+json">
-          {JSON.stringify(itemListSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(blogPostingSchema)}
-        </script>
       </Helmet>
 
       <section className="py-24 relative overflow-hidden">
@@ -281,7 +285,7 @@ export default function Blog() {
                   <article className="glass-vibrant rounded-3xl overflow-hidden border border-primary/30 mb-10">
                     <div className="grid lg:grid-cols-2">
                       <div className="h-72 lg:h-full">
-                        <Link to={`/blog/${featuredPost.slug}`}>
+                        <Link to={featuredPost.canonicalPath ?? `/blog/${featuredPost.slug}`}>
                             <img
                               src={featuredPost.thumbnail ?? featuredPost.image}
                               alt={featuredPost.title}
@@ -296,7 +300,7 @@ export default function Blog() {
                         </p>
                         <h2 className="text-3xl lg:text-4xl font-display font-bold tracking-wider mb-4">
                           <Link
-                            to={`/blog/${featuredPost.slug}`}
+                            to={featuredPost.canonicalPath ?? `/blog/${featuredPost.slug}`}
                             className="hover:text-primary transition-colors"
                           >
                             {featuredPost.title}
@@ -333,7 +337,7 @@ export default function Blog() {
                         </div>
 
                         <Link
-                          to={`/blog/${featuredPost.slug}`}
+                          to={featuredPost.canonicalPath ?? `/blog/${featuredPost.slug}`}
                           className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary/80 transition-colors"
                         >
                           Read full post
@@ -350,7 +354,7 @@ export default function Blog() {
                         className="glass-vibrant rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-colors"
                       >
                         <div className="h-52">
-                          <Link to={`/blog/${post.slug}`}>
+                          <Link to={post.canonicalPath ?? `/blog/${post.slug}`}>
                               <img
                                 src={post.thumbnail ?? post.image}
                                 alt={post.title}
@@ -371,7 +375,7 @@ export default function Blog() {
 
                           <h3 className="text-2xl font-display font-bold tracking-wide mb-3">
                             <Link
-                              to={`/blog/${post.slug}`}
+                              to={post.canonicalPath ?? `/blog/${post.slug}`}
                               className="hover:text-primary transition-colors"
                             >
                               {post.title}
@@ -395,7 +399,7 @@ export default function Blog() {
                           <div className="flex items-center justify-between text-sm text-muted-foreground">
                             <span>{post.readingTimeMinutes} min read</span>
                             <Link
-                              to={`/blog/${post.slug}`}
+                              to={post.canonicalPath ?? `/blog/${post.slug}`}
                               className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary/80 transition-colors"
                             >
                               Read full post
