@@ -18,7 +18,7 @@ const routes = [
   "/ai-receptionist-boston/",
   "/home-services-automation",
   "/ai-automation-contractors",
-  "/lead-follow-up-automation",
+  "/lead-follow-up-automation/",
   "/revenue-loss-assessment/",
   "/services",
   "/services/ai-automation",
