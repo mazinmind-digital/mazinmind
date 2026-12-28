@@ -49,7 +49,10 @@ test("new flood article uses its canonical URL and exposes questions as content"
   expect(html).toContain("What happens when a flood sensor goes offline?");
   expect(html).toContain('rel="canonical" href="' + canonical + '"');
   await page.goto("/blog/");
-  await expect(page.locator('head script[type="application/ld+json"]').filter({ hasText: canonical })).toHaveCount(2);
+  await expect.poll(async () => {
+    const contents = await page.locator('head script[type="application/ld+json"]').allTextContents();
+    return contents.filter((text) => text.includes(canonical)).length;
+  }).toBe(2);
   const schemas = await page.locator('head script[type="application/ld+json"]').allTextContents();
   const parsed = schemas.map((s) => JSON.parse(s));
   const item = parsed.find((s) => s["@type"] === "ItemList").itemListElement.find((i: { name: string }) => i.name === "AI Flood Monitoring: When the Sensor Goes Silent");
