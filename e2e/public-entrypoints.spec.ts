@@ -12,7 +12,7 @@ const routes = [
   ],
   [
     "lead-follow-up-automation",
-    "Convert More Leads"
+    "Build a Better Lead Follow-Up Workflow"
   ],
   [
     "services",
@@ -63,7 +63,10 @@ test("all advertised non-blog public entry files are generated without replacing
     const entry = readFileSync(`dist/${route}/index.html`, "utf8");
     if (route === "lead-follow-up-automation") {
       expect(entry).toContain("data-static-lead-follow-up-seo");
-      expect(sitemap).toContain(`<loc>https://mazinmind.digital/${route}/</loc>`);
+      const leadUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+        .map(([, location]) => new URL(location))
+        .filter((url) => url.pathname.replace(/\/+$/, "") === `/${route}`);
+      expect(leadUrls.map((url) => url.href)).toEqual([`https://mazinmind.digital/${route}/`]);
     } else {
       expect(entry).toBe(shell);
       expect(sitemap).toContain(`<loc>https://mazinmind.digital/${route}</loc>`);
@@ -146,13 +149,18 @@ test("lead follow-up metadata and audit links agree with the public route", asyn
   expect((await request.get(new URL(seo.meta.find(({ key }) => key === "og:image")!.content).pathname)).ok()).toBe(true);
 
   await page.goto("/lead-follow-up-automation/");
-  await expect(page.getByRole("heading", { level: 1, name: /Convert More Leads/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Build a Better Lead Follow-Up Workflow/ })).toBeVisible();
   await expect(page).toHaveTitle(seo.title);
   await expect(page.locator("head title")).toHaveCount(1);
   await expect(page.locator("head [data-static-lead-follow-up-seo]")).toHaveCount(0);
   const canonical = page.locator('head link[rel="canonical"]');
   await expect(canonical).toHaveCount(1);
   await expect(canonical).toHaveAttribute("href", seo.canonical);
+  await expect.poll(() => page.locator('head script[type="application/ld+json"]').evaluateAll((scripts) =>
+    scripts.map((script) => JSON.parse(script.textContent || "{}"))
+      .filter((schema) => schema["@type"] === "BreadcrumbList")
+      .map((schema) => schema.itemListElement[schema.itemListElement.length - 1]?.item)
+  )).toEqual([seo.canonical]);
   for (const { attribute, key, content } of seo.meta) {
     const meta = page.locator('head meta[' + attribute + '="' + key + '"]');
     await expect(meta).toHaveCount(1);

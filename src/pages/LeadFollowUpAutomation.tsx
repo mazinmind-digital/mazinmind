@@ -20,7 +20,7 @@ const problems = [
 
 export default function LeadFollowUpAutomation() {
   return (
-    <Layout>
+    <Layout breadcrumbCanonical={seo.canonical}>
       <Helmet>
         <title>{seo.title}</title>
         <link rel="canonical" href={seo.canonical} />
@@ -38,7 +38,7 @@ export default function LeadFollowUpAutomation() {
               Lead follow-up automation
             </p>
             <h1 className="text-4xl font-display font-bold tracking-wider md:text-6xl">
-              Convert More Leads with a Better Follow-Up Workflow.
+              Build a Better Lead Follow-Up Workflow.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               MazinMind designs lead follow-up workflows for small businesses. Start by estimating where slow replies and missed handoffs might cost opportunities. Live CRM, email, SMS and phone integrations require configuration and testing; response times and conversions vary.

@@ -8,9 +8,10 @@ import { SiteOverlaysProvider } from "./site-overlays";
 
 interface LayoutProps {
   children: ReactNode;
+  breadcrumbCanonical?: string;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, breadcrumbCanonical }: LayoutProps) {
   const { pathname } = useLocation();
   const breadcrumbItems = pathname === "/"
     ? []
@@ -27,7 +28,9 @@ export function Layout({ children }: LayoutProps) {
                     .split("-")
                     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
                     .join(" "),
-            item: `https://mazinmind.digital/${segments.slice(0, index + 1).join("/")}`,
+            item: index === segments.length - 1 && breadcrumbCanonical
+              ? breadcrumbCanonical
+              : `https://mazinmind.digital/${segments.slice(0, index + 1).join("/")}`,
           })),
       ];
   const breadcrumbSchema = breadcrumbItems.length > 0
