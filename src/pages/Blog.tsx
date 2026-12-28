@@ -136,7 +136,7 @@ export default function Blog() {
       .map((post, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: `https://mazinmind.digital/blog/${post.slug}`,
+        url: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
         name: post.title,
       })),
   };
@@ -158,8 +158,8 @@ export default function Blog() {
         name: "Mazinmind.Digital",
         url: "https://mazinmind.digital",
       },
-      mainEntityOfPage: `https://mazinmind.digital/blog/${post.slug}`,
-      url: `https://mazinmind.digital/blog/${post.slug}`,
+      mainEntityOfPage: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
+      url: new URL(post.canonicalPath ?? `/blog/${post.slug}`, "https://mazinmind.digital").href,
       keywords: post.tags.join(", "),
       articleSection: post.category,
       inLanguage: "en-US",

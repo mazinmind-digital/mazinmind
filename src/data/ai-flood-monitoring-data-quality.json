@@ -68,18 +68,16 @@
           "After the emergency, review which feeds failed and which handoffs worked. Those lessons can help a business improve its continuity plan without claiming that an untested AI system would have prevented damage. For related background, read our guide to AI-assisted emergency communications: https://mazinmind.digital/blog/ai-emergency-communications-small-business/."
         ],
         "bullets": []
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "Can AI flood monitoring replace official warnings? No. An AI-assisted monitoring tool may flag anomalies or organize readings, but official warnings and the instructions of emergency authorities remain authoritative.",
+          "What happens when a flood sensor goes offline? Its reading should be labeled unavailable or stale, and the responsible team should follow its established escalation procedure. Missing observations must not be presented as verified normal conditions."
+        ],
+        "bullets": []
       }
     ],
     "conclusion": "The most valuable flood-monitoring feature may be an honest unknown. Keep observations distinct from estimates, verify the source and timestamp, and leave emergency decisions to qualified people and official authorities."
-  },
-  "faq": [
-    {
-      "question": "Can AI flood monitoring replace official warnings?",
-      "answer": "No. An AI-assisted monitoring tool may flag anomalies or organize readings, but official warnings and the instructions of emergency authorities remain authoritative."
-    },
-    {
-      "question": "What happens when a flood sensor goes offline?",
-      "answer": "Its reading should be labeled unavailable or stale, and the responsible team should follow its established escalation procedure. Missing observations must not be presented as verified normal conditions."
-    }
-  ]
+  }
 }
