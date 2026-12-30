@@ -69,3 +69,29 @@ test("new flood article uses its canonical URL and exposes questions as content"
   await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
   await expect(page.getByText(/Can AI flood monitoring replace official warnings\?/)).toBeVisible();
 });
+
+test("winter dispatch article has a canonical entry, visible FAQ and audit link", async ({ page, request }) => {
+  const path = "/blog/ai-winter-storm-dispatch/";
+  const canonical = "https://mazinmind.digital" + path;
+  const response = await request.get(path);
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('rel="canonical" href="' + canonical + '"');
+  expect(html).toContain("Can AI dispatch override an official road closure?");
+  expect(html).toContain("What if the road status is unavailable?");
+  expect(html).toContain('href="https://mazinmind.digital/revenue-loss-assessment/"');
+  expect(html).toContain(">Free Revenue Leak Audit</a>");
+  expect((await request.get("/images/blog/ai-winter-storm-dispatch.webp")).status()).toBe(200);
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>" + canonical + "</loc>");
+  await page.goto("/blog/");
+  const article = page.getByRole("heading", { name: "AI Winter Storm Dispatch: When a Road Closure Must Win" }).getByRole("link");
+  await expect(article).toHaveAttribute("href", path);
+  const decline = page.getByRole("button", { name: /Decline Optional/i });
+  if (await decline.isVisible()) await decline.click();
+  await article.click();
+  await expect(page).toHaveURL(new RegExp(path + "$"));
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+  await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
+  await expect(page.getByText(/Can AI dispatch override an official road closure\?/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Free Revenue Leak Audit" }).last()).toHaveAttribute("href", "https://mazinmind.digital/revenue-loss-assessment/");
+});
