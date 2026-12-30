@@ -81,7 +81,9 @@ test("winter dispatch article has a canonical entry, visible FAQ and audit link"
   expect(html).toContain("What if the road status is unavailable?");
   expect(html).toContain('href="https://mazinmind.digital/revenue-loss-assessment/"');
   expect(html).toContain(">Free Revenue Leak Audit</a>");
-  expect((await request.get("/images/blog/ai-winter-storm-dispatch.webp")).status()).toBe(200);
+  const coverResponse = await request.get("/images/blog/ai-winter-storm-dispatch.webp");
+  expect(coverResponse.status()).toBe(200);
+  expect(coverResponse.headers()["content-type"]).toMatch(/^image\/webp(?:;|$)/i);
   expect(await (await request.get("/sitemap.xml")).text()).toContain("<loc>" + canonical + "</loc>");
   await page.goto("/blog/");
   const article = page.getByRole("heading", { name: "AI Winter Storm Dispatch: When a Road Closure Must Win" }).getByRole("link");
@@ -93,5 +95,12 @@ test("winter dispatch article has a canonical entry, visible FAQ and audit link"
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
   await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
   await expect(page.getByText(/Can AI dispatch override an official road closure\?/)).toBeVisible();
+  const cover = page.getByRole("img", { name: "Neon graffiti illustration of an abstract snowy mountain highway blocked by a barrier, with cyan network lines and the MazinMind robot logo.", exact: true });
+  await expect(cover).toBeVisible();
+  await expect(cover).toHaveAttribute("src", "/images/blog/ai-winter-storm-dispatch.webp");
+  await expect.poll(() => cover.evaluate((element) => {
+    const image = element as HTMLImageElement;
+    return [image.complete, image.naturalWidth, image.naturalHeight];
+  })).toEqual([true, 1600, 900]);
   await expect(page.getByRole("link", { name: "Free Revenue Leak Audit" }).last()).toHaveAttribute("href", "https://mazinmind.digital/revenue-loss-assessment/");
 });
