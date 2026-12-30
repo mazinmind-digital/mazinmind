@@ -13,9 +13,15 @@ const staticPosts = [winterStormDispatchPost, floodMonitoringPost, emergencyPost
 const base = "https://mazinmind.digital";
 const leadSeo = JSON.parse(readFileSync(new URL("../src/data/lead-follow-up-seo.json", import.meta.url), "utf8"));
 const leadUrl = new URL(leadSeo.canonical);
+const homeSeo = JSON.parse(readFileSync(new URL("../src/data/home-services-seo.json", import.meta.url), "utf8"));
+const homeUrl = new URL(homeSeo.canonical);
 // Fail the build if SEO data stops identifying the actual generated React route.
 if (leadUrl.href !== `${base}/lead-follow-up-automation/`) {
   throw new Error("Lead follow-up canonical must match its public route");
+}
+
+if (homeUrl.href !== `${base}/home-services-automation/`) {
+  throw new Error("Home services canonical must match its public route");
 }
 
 const routes = [
@@ -23,7 +29,7 @@ const routes = [
   "/ai-receptionist",
   "/ai-receptionist-demo",
   "/ai-receptionist-boston/",
-  "/home-services-automation",
+  homeUrl.pathname,
   "/ai-automation-contractors",
   leadUrl.pathname,
   "/revenue-loss-assessment/",

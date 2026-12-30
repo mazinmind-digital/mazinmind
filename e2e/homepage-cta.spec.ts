@@ -20,7 +20,7 @@ const auditPath = "/revenue-loss-assessment/";
 const auditName = "Free Revenue Leak Audit";
 
 test("service landing pages link directly to the free audit", async ({ page }) => {
-  for (const path of ["/ai-receptionist-boston", "/ai-receptionist-demo"]) {
+  for (const path of ["/ai-receptionist-boston", "/ai-receptionist-demo", "/home-services-automation/"]) {
     await page.goto(path);
     const decline = page.getByRole("button", { name: /Decline Optional/i });
     if (await decline.isVisible()) await decline.click();
@@ -30,7 +30,7 @@ test("service landing pages link directly to the free audit", async ({ page }) =
     await expect(page).toHaveURL(/\/revenue-loss-assessment\/$/);
   }
 
-  for (const path of ["/home-services-automation", "/ai-automation-contractors"]) {
+  for (const path of ["/ai-automation-contractors"]) {
     await page.goto(path);
     const button = page.getByRole("button", { name: auditName, exact: true });
     await expect(button).toBeVisible();
