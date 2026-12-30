@@ -43,28 +43,32 @@
         "paragraphs": [
           "Imagine a small repair business with ten appointments on a snowy day. Its dispatcher learns from an official source that a road serving several customers is closed. The scheduling system flags the affected appointments for review instead of proposing a bypass. AI could group those appointments and draft rescheduling messages, using only approved information and fictional or authorized customer records.",
           "The dispatcher confirms the affected jobs, approves the messages and records the reason for each hold. Customers receive an honest update without an invented arrival time or an unsupported prediction of reopening. Staff retain the ability to stop work and follow established safety procedures."
-        ]
+        ],
+        "bullets": []
       },
       {
         "heading": "Design for changing information",
         "paragraphs": [
           "A closure notice is time-sensitive. Record the issuing authority, source link, update time and applicable area; keep an explicit unknown status if the feed is stale or unavailable. For California, Caltrans directs travelers to QuickMap for current conditions: https://quickmap.dot.ca.gov/. Do not scrape or republish a third-party map without verifying its permitted use.",
           "Keep dispatch and customer notification functions separate from live navigation and emergency response. Minimize customer and worker data, limit access, and avoid sending addresses or private employee locations to an AI provider unless the use is authorized and protected. If the system breaks, the team must be able to suspend dispatch through ordinary procedures."
-        ]
+        ],
+        "bullets": []
       },
       {
         "heading": "Test before the storm, not during it",
         "paragraphs": [
           "Use synthetic appointments and historical or simulated closure states in a disconnected test. Compare a simple rule-based baseline with the AI-assisted scheduling proposal. Include late updates, contradictory records, a missing feed and a model that suggests a prohibited assignment. NIST's generative AI risk profile discusses unreliable model outputs and source verification: https://doi.org/10.6028/NIST.AI.600-1.",
           "Track blocked-constraint violations, incorrect customer notices, unresolved unknowns and review workload. A single attempted closure override should fail acceptance. Measure time savings only after the safety and accuracy checks pass; this article makes no claim about savings from any implemented system."
-        ]
+        ],
+        "bullets": []
       },
       {
         "heading": "Keep business continuity grounded",
         "paragraphs": [
           "When conditions are dangerous, postponement may be the right operational outcome. Official travel advice and safety procedures come first. For related planning, read our guide on AI-assisted emergency communication: https://mazinmind.digital/blog/ai-emergency-communications-small-business/.",
           "Outside the emergency, review how routine callbacks and rescheduled work move through your business. For ordinary lead follow-up, start with https://mazinmind.digital/revenue-loss-assessment/. This is not an emergency transport or safety service."
-        ]
+        ],
+        "bullets": []
       },
       {
         "heading": "Frequently asked questions",
