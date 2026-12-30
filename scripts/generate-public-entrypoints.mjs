@@ -5,7 +5,7 @@ import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:f
 // GitHub Pages' SPA fallback responds 404 even when React renders the route.
 // Materialize directory index files, just as the receptionist generator does.
 // Preserve React route content and client-side Helmet metadata. Only the
-// lead follow-up route has specialized static metadata in this generator.
+// lead follow-up and home-services routes have specialized static metadata.
 const routes = [
   "home-services-automation",
   "ai-automation-contractors",
@@ -44,25 +44,34 @@ if (!shell.includes('<div id="root"></div>') || !shell.includes("</head>")) {
   throw new Error("Unexpected Vite HTML shell");
 }
 // Shared JSON keeps the crawler metadata and Helmet in agreement.
-const leadSeo = JSON.parse(readFileSync(new URL("../src/data/lead-follow-up-seo.json", import.meta.url), "utf8"));
-const marker = 'data-static-lead-follow-up-seo="true"';
+const readSeo = (filename) => JSON.parse(readFileSync(new URL("../src/data/" + filename, import.meta.url), "utf8"));
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[char]);
 if (!/<title>[^<]*<\/title>/.test(shell)) throw new Error("Missing Vite title");
-const leadHead = [
-  '<link ' + marker + ' rel="canonical" href="' + escapeHtml(leadSeo.canonical) + '">',
-  ...leadSeo.meta.map(({ attribute, key, content }) => {
-    if (!["name", "property"].includes(attribute)) throw new Error("Unexpected lead meta attribute");
-    return '<meta ' + marker + ' ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(content) + '">';
-  }),
-].join("\n");
-const leadShell = shell
-  .replace(/<title>[^<]*<\/title>/, () => '<title ' + marker + '>' + escapeHtml(leadSeo.title) + '</title>')
-  .replace("</head>", () => leadHead + "\n</head>");
+const specializedShell = (route, seo, markerName) => {
+  if (seo.canonical !== `https://mazinmind.digital/${route}/`) {
+    throw new Error("Unexpected canonical route: " + route);
+  }
+  const marker = markerName + '="true"';
+  const head = [
+    '<link ' + marker + ' rel="canonical" href="' + escapeHtml(seo.canonical) + '">',
+    ...seo.meta.map(({ attribute, key, content }) => {
+      if (!["name", "property"].includes(attribute)) throw new Error("Unexpected " + route + " meta attribute");
+      return '<meta ' + marker + ' ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(content) + '">';
+    }),
+  ].join("\n");
+  return shell
+    .replace(/<title>[^<]*<\/title>/, () => '<title ' + marker + '>' + escapeHtml(seo.title) + '</title>')
+    .replace("</head>", () => head + "\n</head>");
+};
+const entries = new Map([
+  ["lead-follow-up-automation", specializedShell("lead-follow-up-automation", readSeo("lead-follow-up-seo.json"), "data-static-lead-follow-up-seo")],
+  ["home-services-automation", specializedShell("home-services-automation", readSeo("home-services-seo.json"), "data-static-home-services-seo")],
+]);
 
 for (const route of routes) {
-  const entry = route === "lead-follow-up-automation" ? leadShell : shell;
+  const entry = entries.get(route) ?? shell;
   const directory = `dist/${route}`;
   const path = `${directory}/index.html`;
   mkdirSync(directory, { recursive: true });

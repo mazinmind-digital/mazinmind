@@ -2,43 +2,35 @@ import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, CheckCircle2, Home, MessageSquareText, PhoneCall, ShieldCheck } from "lucide-react";
 import ScheduleButton from "@/components/ui/ScheduleButton";
+import seo from "@/data/home-services-seo.json";
+import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/analytics";
 
 const painPoints = [
-  "Missed calls from emergency requests and appointment inquiries",
+  "Missed calls and routine appointment inquiries",
   "Slow replies that let homeowners and property managers move to a competitor",
   "Repeated admin work for quote requests, callbacks, and scheduling",
   "A team that needs a better system without adding more staff",
 ];
 
 const workflows = [
-  "Call intake with triage and urgency detection",
+  "Routine intake with a clear path to human escalation",
   "Response and qualification for quote requests",
-  "Appointment scheduling and reminder workflows",
+  "Appointment requests and consent-aware reminders",
   "Human escalation for high-priority or sensitive issues",
 ];
 
 export default function HomeServicesAutomation() {
   return (
-    <Layout>
+    <Layout breadcrumbCanonical={seo.canonical}>
       <Helmet>
-        <title>Home Services Automation | AI Receptionist & Lead Capture for Contractors | MazinMind Digital</title>
-        <meta
-          name="description"
-          content="AI automation for home services businesses captures missed calls, qualifies leads, books appointments, and keeps your customers moving with a monitored human escalation path."
-        />
-        <meta
-          name="keywords"
-          content="home services automation, contractor lead capture, missed call recovery, service appointment booking, AI receptionist for HVAC, plumbing, electrical, roofing"
-        />
-        <link rel="canonical" href="https://mazinmind.digital/home-services-automation" />
-        <meta property="og:title" content="Home Services Automation | AI Receptionist & Lead Capture for Contractors" />
-        <meta property="og:description" content="Capture missed calls, book more jobs, and keep your home services team focused on the work that needs humans." />
-        <meta property="og:url" content="https://mazinmind.digital/home-services-automation" />
-        <meta property="og:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Home Services Automation | AI Receptionist & Lead Capture for Contractors" />
-        <meta name="twitter:description" content="Capture missed calls, book more jobs, and keep your home services team focused on the work that needs humans." />
-        <meta name="twitter:image" content="https://mazinmind.digital/images/blog/lead-automation-graffiti.webp" />
+        <title>{seo.title}</title>
+        <link rel="canonical" href={seo.canonical} />
+        {seo.meta.map(({ attribute, key, content }) =>
+          attribute === "property"
+            ? <meta key={key} property={key} content={content} />
+            : <meta key={key} name={key} content={content} />
+        )}
       </Helmet>
 
       <div className="mx-auto max-w-6xl px-4 py-20">
@@ -49,23 +41,23 @@ export default function HomeServicesAutomation() {
               Turn missed calls into booked work without adding chaos.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              For HVAC, plumbing, electrical, roofing, and similar businesses, the cost of missed calls is immediate: quote requests stall, urgent jobs go unanswered, and the team loses time chasing leads that never convert.
+              For HVAC, plumbing, electrical, roofing, and similar businesses, missed calls and slow follow-up can leave routine quote requests waiting. We design workflows around your existing team, with integrations tested before use. Emergency requests stay on your established phone and human escalation paths.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <ScheduleButton
-                analyticsEvent="landing_page_cta_click"
-                url="/ai-receptionist-demo"
+              <Link
+                to="/ai-receptionist-demo"
+                onClick={() => trackEvent("landing_page_cta_click", { cta_text: "Explore the Demo" })}
                 className="inline-flex h-14 items-center justify-center rounded-full bg-gradient-primary px-8 text-base font-bold text-primary-foreground"
               >
                 Explore the Demo
-              </ScheduleButton>
-              <ScheduleButton
-                analyticsEvent="landing_page_cta_click"
-                url="/revenue-loss-assessment/"
+              </Link>
+              <Link
+                to="/revenue-loss-assessment/"
+                onClick={() => trackEvent("landing_page_cta_click", { cta_text: "Free Revenue Leak Audit" })}
                 className="inline-flex h-14 items-center justify-center rounded-full border border-primary/40 px-8 text-base font-bold text-primary"
               >
                 Free Revenue Leak Audit
-              </ScheduleButton>
+              </Link>
             </div>
           </div>
 
@@ -95,7 +87,7 @@ export default function HomeServicesAutomation() {
             <PhoneCall className="mb-4 h-8 w-8 text-primary" />
             <h2 className="text-xl font-display font-bold">Capture more jobs</h2>
             <p className="mt-3 text-muted-foreground">
-              A configured intake workflow can acknowledge new inquiries when your crew is in the field or the office is closed, then route the next step to the right person.
+              A configured intake workflow can acknowledge routine inquiries, note the caller's preferred follow-up method, and create a callback task for the right person. Availability and outcomes depend on your configuration.
             </p>
           </article>
           <article className="rounded-2xl border border-border bg-card p-6">
@@ -109,7 +101,7 @@ export default function HomeServicesAutomation() {
             <ShieldCheck className="mb-4 h-8 w-8 text-primary" />
             <h2 className="text-xl font-display font-bold">Keep control</h2>
             <p className="mt-3 text-muted-foreground">
-              Filters, rules, and human escalation keep the experience professional and manageable.
+              Keep approved rules, privacy and opt-out handling in place. A human must handle emergencies, uncertain information and sensitive situations; AI is not an emergency dispatch service.
             </p>
           </article>
         </section>
