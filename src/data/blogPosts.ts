@@ -1,3 +1,4 @@
+import winterStormDispatch from "./ai-winter-storm-dispatch.json";
 import floodMonitoring from "./ai-flood-monitoring-data-quality.json";
 import avengersDoomsday from "./avengers-doomsday-ai-superpowers.json";
 import christmasWorkshop from "./santas-ai-workshop-christmas.json";
@@ -63,6 +64,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  winterStormDispatch,
   floodMonitoring,
   avengersDoomsday,
   christmasWorkshop,
