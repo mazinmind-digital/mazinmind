@@ -132,7 +132,7 @@ export default function BlogPost() {
     : null;
 
   return (
-    <Layout>
+    <Layout breadcrumbCanonical={post.canonicalPath ? canonicalUrl : undefined}>
       <Helmet>
         <title>{`${post.seoTitle ?? post.title} | Mazinmind.Digital`}</title>
         <meta name="description" content={post.excerpt} />

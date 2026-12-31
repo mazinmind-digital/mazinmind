@@ -1,3 +1,4 @@
+import bostonMissedCallsPost from "./boston-missed-calls-post.json";
 import winterStormDispatch from "./ai-winter-storm-dispatch.json";
 import floodMonitoring from "./ai-flood-monitoring-data-quality.json";
 import avengersDoomsday from "./avengers-doomsday-ai-superpowers.json";
@@ -23,7 +24,6 @@ import aiDisasterResponseWorkflow from "@/assets/blog/ai-disaster-response-workf
 import earthquakeAiPredictionVsForecasting from "@/assets/blog/earthquake-ai-prediction-vs-forecasting.svg";
 
 const aiAutomationMissedLeadsGraffiti = "/images/blog/lead-automation-graffiti.webp";
-const aiReceptionistBostonGraffiti = "/images/blog/boston-receptionist-graffiti.webp";
 const aiDisasterPredictionRecoveryHero = "/images/blog/earthquake-graffiti.webp";
 
 export type BlogPostSection = {
@@ -1028,23 +1028,7 @@ export const blogPosts: BlogPost[] = [
     },
   },
   {
-    slug: "ai-receptionist-boston-missed-calls",
-    title: "AI Receptionist for Boston Small Businesses: How to Stop Losing Leads From Missed Calls",
-    excerpt:
-      "Learn how AI receptionists help Greater Boston service businesses capture missed calls, qualify leads automatically, and stop losing customers to competitors who answer first.",
-    category: "Sales Automation",
-    tags: [
-      "AI Receptionist",
-      "Missed Calls",
-      "Lead Generation",
-      "Boston Service Businesses",
-      "Call Automation",
-      "Speed to Lead",
-    ],
-    author: "MazinMind Editorial",
-    publishedAt: "2026-03-01",
-    readingTimeMinutes: 12,
-    image: aiReceptionistBostonGraffiti,
+    ...bostonMissedCallsPost,
     content: {
       intro: [
         "Your phone rings while you're helping a customer. You can't answer. A few minutes later, you see the missed call. There is no voicemail. You plan to call back when you have a second. By then, the caller may already be talking to another business.",

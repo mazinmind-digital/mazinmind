@@ -5,7 +5,7 @@ import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:f
 // GitHub Pages' SPA fallback responds 404 even when React renders the route.
 // Materialize directory index files, just as the receptionist generator does.
 // Preserve React route content and client-side Helmet metadata. Only the
-// lead follow-up and home-services routes have specialized static metadata.
+// lead follow-up, home-services and Boston missed-calls article have specialized static metadata.
 const routes = [
   "home-services-automation",
   "ai-automation-contractors",
@@ -65,9 +65,32 @@ const specializedShell = (route, seo, markerName) => {
     .replace(/<title>[^<]*<\/title>/, () => '<title ' + marker + '>' + escapeHtml(seo.title) + '</title>')
     .replace("</head>", () => head + "\n</head>");
 };
+// Derive the initial article head from the same post fields used by BlogPost.
+const missedCalls = readSeo("boston-missed-calls-post.json");
+const missedCallsCanonical = new URL(missedCalls.canonicalPath, "https://mazinmind.digital").href;
+const missedCallsImage = new URL(missedCalls.image, "https://mazinmind.digital").href;
+const missedCallsSeo = {
+  canonical: missedCallsCanonical,
+  title: (missedCalls.seoTitle ?? missedCalls.title) + " | Mazinmind.Digital",
+  meta: [
+    ["name", "description", missedCalls.excerpt],
+    ["name", "keywords", missedCalls.tags.join(", ")],
+    ["property", "og:type", "article"],
+    ["property", "og:title", missedCalls.title],
+    ["property", "og:description", missedCalls.excerpt],
+    ["property", "og:url", missedCallsCanonical],
+    ["property", "og:image", missedCallsImage],
+    ["property", "og:site_name", "MazinMind Digital"],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", missedCalls.title],
+    ["name", "twitter:description", missedCalls.excerpt],
+    ["name", "twitter:image", missedCallsImage],
+  ].map(([attribute, key, content]) => ({ attribute, key, content })),
+};
 const entries = new Map([
   ["lead-follow-up-automation", specializedShell("lead-follow-up-automation", readSeo("lead-follow-up-seo.json"), "data-static-lead-follow-up-seo")],
   ["home-services-automation", specializedShell("home-services-automation", readSeo("home-services-seo.json"), "data-static-home-services-seo")],
+  ["blog/ai-receptionist-boston-missed-calls", specializedShell("blog/ai-receptionist-boston-missed-calls", missedCallsSeo, "data-static-boston-missed-calls-seo")],
 ]);
 
 for (const route of routes) {
