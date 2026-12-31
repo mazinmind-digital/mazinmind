@@ -184,6 +184,14 @@ test("Boston missed-calls article has matching unique static and rendered SEO", 
   await page.goto(post.canonicalPath);
   await expect(page.getByRole("heading", { level: 1, name: post.title, exact: true })).toBeVisible();
   const assertRendered = async () => {
+    const cover = page.locator("main figure img");
+    await expect(cover).toHaveCount(1);
+    await expect(cover).toHaveAttribute("src", post.image);
+    await expect(cover).toBeVisible();
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) =>
+      img.complete && img.naturalWidth > 0 &&
+      img.currentSrc === new URL(img.getAttribute("src") ?? "", document.baseURI).href
+    )).toBe(true);
     await expect(page.locator("head title")).toHaveCount(1);
     await expect(page).toHaveTitle(title);
     await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
