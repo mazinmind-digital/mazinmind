@@ -5,6 +5,7 @@ import christmasWorkshop from "./santas-ai-workshop-christmas.json";
 import landslideMapping from "./ai-landslide-mapping-disaster-response.json";
 import outageRecovery from "./ai-power-outage-order-recovery.json";
 import emergencyTranslation from "./ai-translation-emergency-updates.json";
+import eventRescheduling from "./ai-event-rescheduling.json";
 import emergencyCommunications from "./ai-emergency-communications.json";
 import heroGraffiti from "@/assets/hero-graffiti.jpg";
 import aiMask from "@/assets/ai-mask.png";
@@ -64,6 +65,7 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  eventRescheduling,
   winterStormDispatch,
   floodMonitoring,
   avengersDoomsday,
