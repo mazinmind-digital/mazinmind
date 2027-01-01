@@ -104,3 +104,37 @@ test("winter dispatch article has a canonical entry, visible FAQ and audit link"
   })).toEqual([true, 1600, 900]);
   await expect(page.getByRole("link", { name: "Free Revenue Leak Audit" }).last()).toHaveAttribute("href", "https://mazinmind.digital/revenue-loss-assessment/");
 });
+
+
+test("event rescheduling article has canonical metadata, visible FAQ and verified cover", async ({ page, request }) => {
+  const path = "/blog/ai-event-rescheduling/";
+  const canonical = "https://mazinmind.digital" + path;
+  const response = await request.get(path);
+  expect(response.status()).toBe(200);
+  const raw = await response.text();
+  expect(raw).toContain('rel="canonical" href="' + canonical + '"');
+  expect(raw).toContain("Can AI decide whether an event should be postponed?");
+  expect(raw).toContain(">Free Revenue Leak Audit</a>");
+  const cover = await request.get("/images/blog/ai-event-rescheduling.webp");
+  expect(cover.status()).toBe(200);
+  expect(cover.headers()["content-type"]).toMatch(/^image\/webp(?:;|$)/i);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].filter(([, url]) => url === canonical)).toHaveLength(1);
+  await page.goto("/blog/");
+  const article = page.getByRole("heading", { name: "AI Event Rescheduling: One Change, Many Systems", exact: true }).getByRole("link");
+  await expect(article).toHaveAttribute("href", path);
+  const decline = page.getByRole("button", { name: /Decline Optional/i });
+  if (await decline.isVisible()) await decline.click();
+  await article.click();
+  await expect(page).toHaveURL(new RegExp(path + "$"));
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+  await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
+  await expect(page.getByText(/Can AI decide whether an event should be postponed\?/)).toBeVisible();
+  const img = page.getByRole("img", { name: "Neon graffiti-style illustration of an empty event plaza and a glowing calendar connecting tickets, staff and vendor records, with the MazinMind robot logo.", exact: true });
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((element) => {
+    const image = element as HTMLImageElement;
+    return [image.complete, image.naturalWidth, image.naturalHeight];
+  })).toEqual([true, 1600, 900]);
+  await expect(page.getByRole("link", { name: "Free Revenue Leak Audit" }).last()).toHaveAttribute("href", "https://mazinmind.digital/revenue-loss-assessment/");
+});

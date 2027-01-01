@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const emergencyPost = JSON.parse(readFileSync(new URL("../src/data/ai-emergency-communications.json", import.meta.url), "utf8"));
 
+const eventReschedulingPost = JSON.parse(readFileSync(new URL("../src/data/ai-event-rescheduling.json", import.meta.url), "utf8"));
 const translationPost = JSON.parse(readFileSync(new URL("../src/data/ai-translation-emergency-updates.json", import.meta.url), "utf8"));
 const outageRecoveryPost = JSON.parse(readFileSync(new URL("../src/data/ai-power-outage-order-recovery.json", import.meta.url), "utf8"));
 const landslideMappingPost = JSON.parse(readFileSync(new URL("../src/data/ai-landslide-mapping-disaster-response.json", import.meta.url), "utf8"));
@@ -23,6 +24,8 @@ if (leadUrl.href !== `${base}/lead-follow-up-automation/`) {
 if (homeUrl.href !== `${base}/home-services-automation/`) {
   throw new Error("Home services canonical must match its public route");
 }
+
+staticPosts.unshift(eventReschedulingPost);
 
 const routes = [
   "/",
