@@ -132,9 +132,11 @@ test("event rescheduling article has canonical metadata, visible FAQ and verifie
   await expect(page.getByText(/Can AI decide whether an event should be postponed\?/)).toBeVisible();
   const img = page.getByRole("img", { name: "Neon graffiti-style illustration of an empty event plaza and a glowing calendar connecting tickets, staff and vendor records, with the MazinMind robot logo.", exact: true });
   await expect(img).toBeVisible();
+  await expect(img).toHaveAttribute("src", "/images/blog/ai-event-rescheduling.webp");
   await expect.poll(() => img.evaluate((element) => {
     const image = element as HTMLImageElement;
-    return [image.complete, image.naturalWidth, image.naturalHeight];
-  })).toEqual([true, 1600, 900]);
+    return [image.complete, image.naturalWidth, image.naturalHeight,
+      image.currentSrc === new URL("/images/blog/ai-event-rescheduling.webp", document.baseURI).href];
+  })).toEqual([true, 1600, 900, true]);
   await expect(page.getByRole("link", { name: "Free Revenue Leak Audit" }).last()).toHaveAttribute("href", "https://mazinmind.digital/revenue-loss-assessment/");
 });
