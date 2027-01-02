@@ -81,6 +81,7 @@ test("every sitemap article has a real static entrypoint", async ({ page }) => {
   // comparison against the shell, this rejects unrelated HTML or commented-out
   // markup as well as missing article-specific titles and canonical links.
   const prerenderedSources = [
+    "ai-event-rescheduling",
     "ai-emergency-communications",
     "ai-translation-emergency-updates",
     "ai-power-outage-order-recovery",

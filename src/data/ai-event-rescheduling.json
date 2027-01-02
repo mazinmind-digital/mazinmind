@@ -1,0 +1,95 @@
+{
+  "slug": "ai-event-rescheduling",
+  "title": "AI Event Rescheduling: One Change, Many Systems",
+  "seoTitle": "AI Event Rescheduling: Keep Every System in Sync",
+  "excerpt": "How AI can help event teams reconcile ticketing, staffing, vendor and website updates after an approved schedule change.",
+  "category": "Emergency Management",
+  "tags": [
+    "AI Event Rescheduling",
+    "Event Management",
+    "Workflow Automation",
+    "Business Continuity",
+    "AI Risk Management"
+  ],
+  "author": "MazinMind Editorial",
+  "publishedAt": "2027-01-01T08:00:00-05:00",
+  "readingTimeMinutes": 4,
+  "image": "/images/blog/ai-event-rescheduling.webp",
+  "imageAlt": "Neon graffiti-style illustration of an empty event plaza and a glowing calendar connecting tickets, staff and vendor records, with the MazinMind robot logo.",
+  "imageCaption": "Original editorial illustration; not a depiction of the Rose Parade or current event conditions.",
+  "canonicalPath": "/blog/ai-event-rescheduling/",
+  "content": {
+    "intro": [
+      "A calendar change looks simple until it has to reach a ticketing platform, volunteers, suppliers, a website and dozens of partner organizations. The real challenge is not writing another announcement. It is making sure every system represents the same approved decision.",
+      "On January 1, 2027, California's prolonged winter storm provided a timely example of event disruption. The Tournament of Roses moved its parade from January 1 to January 2. Its official parade-day guide is the source for current event information: https://tournamentofroses.com/about/parade-day-guide/. Los Angeles Emergency Management also provides weather information: https://emergency.lacity.gov/rain. Details can change; consult official organizers and authorities.",
+      "The following is an illustrative AI-assisted event-management workflow, not a claim that the Tournament of Roses uses AI or a current travel advisory.\n"
+    ],
+    "sections": [
+      {
+        "heading": "One approved event record",
+        "paragraphs": [
+          "A coordinator should maintain a versioned event record containing the event identifier, approved status and schedule, effective time, source, decision owner and update history. A postponement is a different state from cancellation; an unresolved decision is different from a confirmed schedule.",
+          "AI can summarize the approved record and map it to communication templates. It should not infer a new date from an unofficial report or silently choose between conflicting sources. A simple rule can prevent a draft with a stale record version from being published."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Reconcile downstream systems",
+        "paragraphs": [
+          "Imagine a fictional community festival whose organizers postpone its opening. The ticketing platform, website, contractor schedules and volunteer roster might each have different update procedures. An AI assistant could compare the relevant records against the approved version and create a review queue.",
+          "Use deterministic checks for dates, status codes and record identifiers. Use AI where natural-language variation makes a simple comparison difficult. Keep the source attached to every suggested change."
+        ],
+        "bullets": [
+          "Ticketing: flag affected reservations and unconfirmed customer notices; do not automatically change refunds or entitlements.",
+          "Staff and volunteers: identify shifts that need coordinator approval, without guessing who can attend.",
+          "Vendors: list revised arrangements for confirmation rather than assuming acceptance.",
+          "Public channels: identify stale pages and drafts that must be corrected or retired."
+        ]
+      },
+      {
+        "heading": "Make acknowledgment visible",
+        "paragraphs": [
+          "Sending an update is not the same as confirming that a system was updated. A useful dashboard distinguishes proposed, approved, sent, acknowledged and failed changes. If a vendor confirms receipt but has not accepted a new delivery window, that remains an open item.",
+          "Give each unresolved task a human owner. Use a retry limit, avoid duplicate notifications, and retain ordinary manual procedures if the assistant or an integration is unavailable. Never treat an absence of replies as consent."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Test before a real disruption",
+        "paragraphs": [
+          "Start with synthetic event records and a mock roster. Simulate a late change, a conflicting source, a failed integration, a duplicate notification and a cancellation that replaces a postponement. Check that stale information is blocked and that changes needing approval cannot proceed unattended.",
+          "Measure unresolved mismatches, duplicate messages, incorrect dates, time to acknowledge and review workload. Only assess efficiency after correctness. NIST's generative AI risk profile describes the importance of managing unreliable model outputs and verifying sources: https://doi.org/10.6028/NIST.AI.600-1.",
+          "Avoid uploading private participant or staff information when redacted records or synthetic data will suffice."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Use the same principle in everyday business",
+        "paragraphs": [
+          "A service appointment, delivery window or customer consultation can create the same synchronization problem on a smaller scale. A shared approved record, clear human ownership and confirmation of downstream changes are useful even without AI. Read our related guide to AI-assisted business communication: https://mazinmind.digital/blog/ai-emergency-communications-small-business/.",
+          "Outside an emergency, businesses can review gaps in ordinary customer follow-up with our https://mazinmind.digital/revenue-loss-assessment/. This is a business workflow assessment, not an emergency service."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Frequently asked questions",
+        "paragraphs": [
+          "Can AI decide whether an event should be postponed? No. The responsible organizers and authorities make safety and schedule decisions. AI can help reconcile systems and draft updates from those approved decisions.",
+          "What if two systems disagree about the new date? Flag the discrepancy, hold affected changes, check the current authorized record and require human review before publishing or updating commitments."
+        ],
+        "bullets": []
+      }
+    ],
+    "conclusion": "The goal is not more automated messages. It is one verified decision, consistently reflected across every system that depends on it."
+  },
+  "faq": [
+    {
+      "question": "Can AI decide whether an event should be postponed?",
+      "answer": "No. The responsible organizers and authorities make safety and schedule decisions. AI can help reconcile systems and draft updates from those approved decisions."
+    },
+    {
+      "question": "What if two systems disagree about the new date?",
+      "answer": "Flag the discrepancy, hold affected changes, check the current authorized record and require human review before publishing or updating commitments."
+    }
+  ]
+}
