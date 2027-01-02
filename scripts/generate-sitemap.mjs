@@ -12,6 +12,11 @@ const floodMonitoringPost = JSON.parse(readFileSync(new URL("../src/data/ai-floo
 const winterStormDispatchPost = JSON.parse(readFileSync(new URL("../src/data/ai-winter-storm-dispatch.json", import.meta.url), "utf8"));
 const staticPosts = [winterStormDispatchPost, floodMonitoringPost, emergencyPost, translationPost, outageRecoveryPost, landslideMappingPost, christmasWorkshopPost, avengersDoomsdayPost];
 const base = "https://mazinmind.digital";
+const missedCallsPost = JSON.parse(readFileSync(new URL("../src/data/boston-missed-calls-post.json", import.meta.url), "utf8"));
+if (missedCallsPost.slug !== "ai-receptionist-boston-missed-calls" ||
+    missedCallsPost.canonicalPath !== `/blog/${missedCallsPost.slug}/`) {
+  throw new Error("Boston missed-calls canonical must match its public route");
+}
 const leadSeo = JSON.parse(readFileSync(new URL("../src/data/lead-follow-up-seo.json", import.meta.url), "utf8"));
 const leadUrl = new URL(leadSeo.canonical);
 const homeSeo = JSON.parse(readFileSync(new URL("../src/data/home-services-seo.json", import.meta.url), "utf8"));
@@ -60,7 +65,7 @@ const routes = [
   "/blog/devops-foundations-for-ai-products",
   "/blog/content-systems-that-rank-and-convert",
   "/blog/ai-readiness-checklist-for-smbs",
-  "/blog/ai-receptionist-boston-missed-calls",
+  missedCallsPost.canonicalPath,
   "/blog/ai-earthquake-prediction-disaster-recovery",
 ];
 

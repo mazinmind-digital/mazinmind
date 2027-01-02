@@ -70,7 +70,9 @@ test("every sitemap article has a real static entrypoint", async ({ page }) => {
   }
   for (const [slug] of articles) {
     expect(paths.some((url) => url.pathname.replace(/\/$/, "") === "/blog/" + slug)).toBe(true);
-    expect(readFileSync(`dist/blog/${slug}/index.html`, "utf8")).toBe(shell);
+    if (slug !== "ai-receptionist-boston-missed-calls") {
+      expect(readFileSync(`dist/blog/${slug}/index.html`, "utf8")).toBe(shell);
+    }
   }
   // The old standalone article and newer static pages must not be replaced.
   expect(readFileSync("dist/blog/ai-automation-small-business-missed-leads/index.html", "utf8"))
@@ -85,7 +87,9 @@ test("every sitemap article has a real static entrypoint", async ({ page }) => {
     "ai-power-outage-order-recovery",
     "ai-landslide-mapping-disaster-response",
     "santas-ai-workshop-christmas",
-    "avengers-doomsday-ai-superpowers"
+    "avengers-doomsday-ai-superpowers",
+    "ai-flood-monitoring-data-quality",
+    "ai-winter-storm-dispatch"
   ];
   const parseArticle = (html: string) => page.evaluate((source) => {
     const document = new DOMParser().parseFromString(source, "text/html");
@@ -135,3 +139,90 @@ for (const [slug, heading] of articles) {
     await expect(page.locator("article").first()).toBeVisible();
   });
 }
+
+test("Boston missed-calls article has matching unique static and rendered SEO", async ({ page }) => {
+  const post = JSON.parse(readFileSync("src/data/boston-missed-calls-post.json", "utf8")) as {
+    title: string; seoTitle: string; excerpt: string; tags: string[]; canonicalPath: string; image: string;
+  };
+  const canonical = new URL(post.canonicalPath, "https://mazinmind.digital").href;
+  const image = new URL(post.image, canonical).href;
+  const title = post.seoTitle + " | Mazinmind.Digital";
+  const expectedMeta = [
+    ["name", "description", post.excerpt],
+    ["name", "keywords", post.tags.join(", ")],
+    ["property", "og:type", "article"],
+    ["property", "og:title", post.title],
+    ["property", "og:description", post.excerpt],
+    ["property", "og:url", canonical],
+    ["property", "og:image", image],
+    ["property", "og:site_name", "MazinMind Digital"],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", post.title],
+    ["name", "twitter:description", post.excerpt],
+    ["name", "twitter:image", image],
+  ];
+  const raw = readFileSync(`dist${post.canonicalPath}index.html`, "utf8");
+  const rawHead = await page.evaluate(({ raw, expectedMeta }) => {
+    const doc = new DOMParser().parseFromString(raw, "text/html");
+    return {
+      titles: Array.from(doc.head.querySelectorAll("title"), (n) => n.textContent),
+      canonicals: Array.from(doc.head.querySelectorAll('link[rel="canonical"]'), (n) => n.getAttribute("href")),
+      metadata: expectedMeta.map(([attribute, key]) => Array.from(
+        doc.head.querySelectorAll(`meta[${attribute}="${key}"]`), (n) => n.getAttribute("content"))),
+      marked: doc.head.querySelectorAll("[data-static-boston-missed-calls-seo]").length,
+    };
+  }, { raw, expectedMeta });
+  expect(rawHead).toEqual({
+    titles: [title], canonicals: [canonical], metadata: expectedMeta.map(([, , content]) => [content]), marked: 14,
+  });
+  const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, value]) => value)
+    .filter((value) => value.replace(/\/$/, "") === canonical.replace(/\/$/, ""))).toEqual([canonical]);
+  const imageResponse = await page.request.get(post.image);
+  expect(imageResponse.ok()).toBe(true);
+  expect(imageResponse.headers()["content-type"]).toMatch(/^image\/webp/);
+  await page.goto(post.canonicalPath);
+  await expect(page.getByRole("heading", { level: 1, name: post.title, exact: true })).toBeVisible();
+  const assertRendered = async () => {
+    const cover = page.locator("main figure img");
+    await expect(cover).toHaveCount(1);
+    await expect(cover).toHaveAttribute("src", post.image);
+    await expect(cover).toBeVisible();
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) =>
+      img.complete && img.naturalWidth > 0 &&
+      img.currentSrc === new URL(img.getAttribute("src") ?? "", document.baseURI).href
+    )).toBe(true);
+    await expect(page.locator("head title")).toHaveCount(1);
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator("head [data-static-boston-missed-calls-seo]")).toHaveCount(0);
+    for (const [attribute, key, content] of expectedMeta) {
+      const meta = page.locator(`head meta[${attribute}="${key}"]`);
+      await expect(meta).toHaveCount(1);
+      await expect(meta).toHaveAttribute("content", content);
+    }
+    const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+      nodes.map((n) => JSON.parse(n.textContent ?? "{}")));
+    const articleSchema = schemas.filter((schema) => schema["@type"] === "Article");
+    expect(articleSchema).toHaveLength(1);
+    expect(articleSchema[0].url).toBe(canonical);
+    expect(articleSchema[0].mainEntityOfPage["@id"]).toBe(canonical);
+    const breadcrumbs = schemas.filter((schema) => schema["@type"] === "BreadcrumbList");
+    expect(breadcrumbs).toHaveLength(1);
+    expect(breadcrumbs[0].itemListElement.at(-1).item).toBe(canonical);
+  };
+  await assertRendered();
+  const decline = page.getByRole("button", { name: /Decline Optional/i });
+  if (await decline.isVisible()) await decline.click();
+  await page.getByRole("link", { name: "Back to blog", exact: true }).click();
+  await expect(page).toHaveURL(/\/blog\/?$/);
+  await expect(page.locator("head [data-static-boston-missed-calls-seo]")).toHaveCount(0);
+  await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute("content", "https://mazinmind.digital/blog/");
+  const articleLink = page.getByRole("heading", { name: post.title, exact: true }).getByRole("link");
+  await expect(articleLink).toHaveAttribute("href", post.canonicalPath);
+  await articleLink.click();
+  await expect(page).toHaveURL(new RegExp(post.canonicalPath + "$"));
+  await assertRendered();
+});
